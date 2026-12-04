@@ -203,11 +203,7 @@ export default function Navbar() {
 
           <Link href="/o-level/physics" className={styles.navLink}>Study notes</Link>
           <Link href="/formulas" className={styles.navLink}>Formula sheet</Link>
-          <Link href="/#practice-tests" className={styles.navLink}>
-            Free tests <span className={styles.newBadge}>NEW</span>
-          </Link>
           <Link href="/o-level/physics/units-movement-and-position#practicals" className={styles.navLink}>Practicals</Link>
-          <Link href="/past-papers" className={styles.navLink}>Exam prep</Link>
           <Link href="/contact" className={styles.navLink}>Contact</Link>
         </nav>
 
@@ -328,8 +324,7 @@ export default function Navbar() {
           <hr style={{ border: 'none', borderTop: '1px solid rgba(0,0,0,0.08)', margin: '4px 0' }} />
           <Link href="/o-level/physics" onClick={() => setMobileOpen(false)}>All 18 Study Notes</Link>
           <Link href="/formulas" onClick={() => setMobileOpen(false)}>Formula Sheet</Link>
-          <Link href="/#practice-tests" onClick={() => setMobileOpen(false)}>Free Tests</Link>
-          <Link href="/past-papers" onClick={() => setMobileOpen(false)}>Exam Prep</Link>
+          <Link href="/o-level/physics/units-movement-and-position#practicals" onClick={() => setMobileOpen(false)}>Practicals</Link>
           <Link href="/contact" onClick={() => setMobileOpen(false)}>Contact ({CONTACT_EMAIL})</Link>
         </div>
       )}

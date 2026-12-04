@@ -183,32 +183,6 @@
   background-color: rgba(53, 200, 234, 0.14);
 }
 
-.floatTopRight {
-  position: absolute;
-  top: -4px;
-  right: -8px;
-  z-index: 3;
-  background-color: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.09);
-  border-radius: 999px;
-  padding: 7px 14px;
-  font-size: 12px;
-  font-weight: 800;
-  color: #0E0E0E;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.pulseDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #1FB35C;
-  display: inline-block;
-}
-
 .floatBottomLeft {
   position: absolute;
   bottom: -4px;

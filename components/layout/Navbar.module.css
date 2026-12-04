@@ -39,11 +39,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 11px;
+  padding: 8px 12px;
   border-radius: 8px;
-  font-size: 13.8px;
+  font-size: 14px;
   font-weight: 700;
   color: #3D3B37;
+  white-space: nowrap;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 

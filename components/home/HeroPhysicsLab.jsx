@@ -38,23 +38,12 @@ export default function HeroPhysicsLab({ chapters = [] }) {
   const wavePathRef = useRef(null);
   const waveDotsRef = useRef([]);
   const orbitRingRef = useRef(null);
-  const pulseDotRef = useRef(null);
-  const topPillRef = useRef(null);
   const bottomPillRef = useRef(null);
   const angleTextRef = useRef(null);
 
-  // Subtle ambient GSAP float on the status pills
+  // Subtle ambient GSAP float on the bottom formula badge
   useEffect(() => {
     const ctx = gsap.context(() => {
-      if (topPillRef.current) {
-        gsap.to(topPillRef.current, {
-          y: -6,
-          duration: 2.2,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }
       if (bottomPillRef.current) {
         gsap.to(bottomPillRef.current, {
           y: 6,
@@ -62,16 +51,6 @@ export default function HeroPhysicsLab({ chapters = [] }) {
           repeat: -1,
           yoyo: true,
           ease: 'sine.inOut',
-        });
-      }
-      if (pulseDotRef.current) {
-        gsap.to(pulseDotRef.current, {
-          scale: 1.45,
-          opacity: 0.45,
-          duration: 0.95,
-          repeat: -1,
-          yoyo: true,
-          ease: 'power1.inOut',
         });
       }
     }, wrapRef);
@@ -170,10 +149,6 @@ export default function HeroPhysicsLab({ chapters = [] }) {
 
   return (
     <div ref={wrapRef} className={styles.wrap}>
-      <div ref={topPillRef} className={styles.floatTopRight}>
-        <span ref={pulseDotRef} className={styles.pulseDot} /> Marked instantly
-      </div>
-
       <div className={styles.tiltedCard}>
         {/* Header with AceMyLevels crest */}
         <div className={styles.tiltedTop}>
