@@ -1,6 +1,7 @@
 @import 'katex/dist/katex.min.css';
 
 :root {
+  --font-montserrat: 'Montserrat';
   /* Exact MegaLecture Design Tokens */
   --ink: #0E0E0E;
   --ink-card: #171717;

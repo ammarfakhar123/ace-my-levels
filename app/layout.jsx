@@ -1,18 +1,10 @@
 import './globals.css';
-import { Montserrat } from 'next/font/google';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import WhatsAppFloat from '@/components/layout/WhatsAppFloat';
 import PhysicsCursor from '@/components/layout/PhysicsCursor';
 import { getSiteUrl } from '@/lib/seo/metadata';
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-montserrat',
-  display: 'swap',
-});
 
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -37,7 +29,15 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={montserrat.variable}>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        />
+      </head>
       <body>
         <ThemeProvider>
           <PhysicsCursor />
