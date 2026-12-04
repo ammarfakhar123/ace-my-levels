@@ -16,7 +16,7 @@ export default function SpecCarousel({ items = [] }) {
     const ctx = gsap.context(() => {
       tweenRef.current = gsap.to(trackRef.current, {
         xPercent: -50,
-        duration: 42,
+        duration: 78,
         repeat: -1,
         ease: 'none',
       });

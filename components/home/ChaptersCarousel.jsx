@@ -23,12 +23,13 @@ export default function ChaptersCarousel({ chapters = [] }) {
 
     const track = trackRef.current;
 
-    const tick = (_time, deltaRatio) => {
+    const tick = (_time, deltaTime) => {
       if (pausedRef.current || tweeningRef.current) return;
       const loopWidth = track.scrollWidth / 2;
       if (!loopWidth) return;
 
-      offsetRef.current -= 0.52 * deltaRatio;
+      const dt = Math.min(deltaTime || 16.67, 50);
+      offsetRef.current -= 0.02 * dt;
       if (offsetRef.current <= -loopWidth) {
         offsetRef.current += loopWidth;
       }

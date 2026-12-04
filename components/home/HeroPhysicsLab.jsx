@@ -38,25 +38,7 @@ export default function HeroPhysicsLab({ chapters = [] }) {
   const wavePathRef = useRef(null);
   const waveDotsRef = useRef([]);
   const orbitRingRef = useRef(null);
-  const bottomPillRef = useRef(null);
   const angleTextRef = useRef(null);
-
-  // Subtle ambient GSAP float on the bottom formula badge
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (bottomPillRef.current) {
-        gsap.to(bottomPillRef.current, {
-          y: 6,
-          duration: 2.6,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }
-    }, wrapRef);
-
-    return () => ctx.revert();
-  }, []);
 
   // Main interactive GSAP Physics simulation timeline
   useEffect(() => {
@@ -347,10 +329,6 @@ export default function HeroPhysicsLab({ chapters = [] }) {
         <Link href="/o-level/physics/units-movement-and-position" className="btn btn-primary" style={{ width: '100%' }}>
           Start Topic 1: Units &amp; Motion <ArrowRight size={15} />
         </Link>
-      </div>
-
-      <div ref={bottomPillRef} className={styles.floatBottomLeft}>
-        {activeMode.formula} &middot; O Level Physics
       </div>
     </div>
   );
