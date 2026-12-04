@@ -1,0 +1,930 @@
+// Extracted faithfully from Zain Ul Qamar's IGCSE Physics Lecture PDFs (Chapters 1 & 2)
+
+export const CHAPTERS_PART_1 = [
+  {
+    chapter_number: 1,
+    title: 'Forces and Motion',
+    slug: 'forces-and-motion',
+    summary: 'SI units, distance-time and velocity-time graphs, acceleration, forces, Hooke’s law, stopping distance, terminal velocity, momentum, Newton’s third law, and moments.',
+    topics: [
+      {
+        topic_number: 'Topic 1',
+        title: 'Units, Movement and Position',
+        slug: 'units-movement-and-position',
+        pdf_filename: 'Topic 1 - Units, Movement and Position.pdf',
+        page_count: 19,
+        estimated_read_minutes: 18,
+        overview: 'SI units (1.1, 1.2P), distance–time graphs (1.3), average speed (1.4), practical motion investigation (1.5), acceleration (1.6), velocity–time graphs (1.7–1.9), and v² = u² + 2as (1.10).',
+        subtopics: [
+          { spec_code: '1.1, 1.2P', title: 'Units', slug: 'units' },
+          { spec_code: '1.3', title: 'Plot and explain distance–time graphs', slug: 'distance-time-graphs' },
+          { spec_code: '1.4', title: 'Average speed', slug: 'average-speed' },
+          { spec_code: '1.5', title: 'Practical: Investigate the motion of everyday objects', slug: 'practical-motion' },
+          { spec_code: '1.6', title: 'Acceleration', slug: 'acceleration' },
+          { spec_code: '1.7', title: 'Plot and explain velocity–time graphs', slug: 'velocity-time-graphs' },
+          { spec_code: '1.8', title: 'Determine acceleration from the gradient of a v–t graph', slug: 'acceleration-gradient' },
+          { spec_code: '1.9', title: 'Determine distance travelled from the area under a v–t graph', slug: 'distance-area-vt' },
+          { spec_code: '1.10', title: 'Equation: v² = u² + 2as', slug: 'equation-v2-u2-2as' },
+        ],
+        blocks: [
+          { block_type: 'heading', page: 2, content: { level: 2, text: '1.1 and 1.2P Units' } },
+          {
+            block_type: 'table',
+            page: 2,
+            content: {
+              caption: 'SI units to know',
+              headers: ['Quantity', 'Unit name', 'Symbol'],
+              rows: [
+                ['Mass', 'kilogram', 'kg'],
+                ['Distance / length / displacement', 'metre', 'm'],
+                ['Time', 'second', 's'],
+                ['Speed / velocity', 'metre per second', 'm/s'],
+                ['Acceleration', 'metre per second squared', 'm/s²'],
+                ['Force / weight', 'newton', 'N'],
+                ['Gravitational field strength', 'newton per kilogram', 'N/kg'],
+                ['Moment of a force (1.2P)', 'newton metre', 'Nm'],
+                ['Momentum (1.2P)', 'kilogram metre per second', 'kg m/s'],
+              ],
+            },
+          },
+          {
+            block_type: 'important_note',
+            page: 2,
+            content: {
+              title: 'Key points',
+              items: [
+                'The newton is the force that gives a 1 kg mass an acceleration of 1 m/s². So 1 N = 1 kg m/s².',
+                'm/s² means “change in speed (m/s) every second”.',
+                'N/kg is the force on each kilogram of mass. On Earth, g ≈ 10 N/kg (also written 9.8 N/kg).',
+                'Nm is force × perpendicular distance from the pivot (moment = F × d).',
+                'kg m/s is mass × velocity (momentum = m × v).',
+              ],
+            },
+          },
+          {
+            block_type: 'table',
+            page: 2,
+            content: {
+              caption: 'Unit conversions (common exam trap)',
+              headers: ['Convert', 'Rule'],
+              rows: [
+                ['km → m', '× 1000'],
+                ['m → km', '÷ 1000'],
+                ['minutes → s', '× 60'],
+                ['hours → s', '× 3600'],
+                ['km/h → m/s', '÷ 3.6'],
+                ['m/s → km/h', '× 3.6'],
+                ['cm → m', '÷ 100'],
+                ['g → kg', '÷ 1000'],
+              ],
+            },
+          },
+          { block_type: 'heading', page: 4, content: { level: 2, text: '1.3 Plot and explain distance–time graphs' } },
+          {
+            block_type: 'table',
+            page: 4,
+            content: {
+              caption: 'Figure 1: Shapes of distance–time graphs',
+              headers: ['Shape of line', 'Meaning'],
+              rows: [
+                ['Straight line sloping up', 'Constant speed'],
+                ['Steeper straight line', 'Higher speed'],
+                ['Horizontal line', 'Stationary (speed = 0)'],
+                ['Curve getting steeper', 'Accelerating'],
+                ['Curve getting flatter', 'Decelerating'],
+                ['Line sloping down', 'Moving back toward the start'],
+              ],
+            },
+          },
+          {
+            block_type: 'equation',
+            page: 4,
+            content: {
+              label: 'Gradient = speed',
+              latex: '\\text{speed} = \\text{gradient} = \\frac{\\Delta d}{\\Delta t}',
+              plain: 'speed = gradient = change in distance ÷ change in time',
+            },
+          },
+          { block_type: 'heading', page: 6, content: { level: 2, text: '1.4 Average speed' } },
+          {
+            block_type: 'equation',
+            page: 6,
+            content: {
+              label: 'Average speed equation',
+              latex: 'v = \\frac{s}{t} \\quad \\text{Rearranged: } s = v \\times t \\text{ and } t = \\frac{s}{v}',
+              plain: 'average speed = distance moved ÷ time taken (v = s ÷ t)',
+            },
+          },
+          {
+            block_type: 'worked_example',
+            page: 6,
+            content: {
+              title: 'Example 4 (whole journey)',
+              body: 'A runner covers 400 m in 50 s, then 600 m in 100 s.\nTotal distance = 1000 m. Total time = 150 s.\nAverage speed = 1000 ÷ 150 = 6.67 m/s\nDo not average 8 m/s and 6 m/s.',
+            },
+          },
+          { block_type: 'heading', page: 10, content: { level: 2, text: '1.6 Acceleration' } },
+          {
+            block_type: 'definition',
+            page: 10,
+            content: {
+              term: 'Acceleration',
+              text: 'Acceleration is the rate of change of velocity.',
+            },
+          },
+          {
+            block_type: 'equation',
+            page: 10,
+            content: {
+              label: 'Acceleration equation',
+              latex: 'a = \\frac{v - u}{t} \\quad \\text{Rearranged: } v = u + at, \\quad t = \\frac{v - u}{a}',
+              plain: 'acceleration = change in velocity ÷ time taken',
+            },
+          },
+          { block_type: 'heading', page: 12, content: { level: 2, text: '1.7–1.9 Velocity–time graphs' } },
+          {
+            block_type: 'table',
+            page: 13,
+            content: {
+              caption: 'Comparison of distance–time and velocity–time graphs',
+              headers: ['Feature', 'Distance–time', 'Velocity–time'],
+              rows: [
+                ['Gradient', 'speed', 'acceleration'],
+                ['Area under line', 'not used', 'distance'],
+                ['Horizontal line', 'stationary', 'constant velocity'],
+                ['Straight sloping line', 'constant speed', 'constant acceleration'],
+              ],
+            },
+          },
+          {
+            block_type: 'exam_tip',
+            page: 13,
+            content: {
+              title: 'Common mistake',
+              text: 'A horizontal line on a v–t graph means constant velocity, not “stationary”. On a d–t graph a horizontal line means stationary.',
+            },
+          },
+          { block_type: 'heading', page: 17, content: { level: 2, text: '1.10 Equation: v² = u² + 2as' } },
+          {
+            block_type: 'equation',
+            page: 17,
+            content: {
+              label: 'Motion equation (when time is not given or not needed)',
+              latex: 'v^2 = u^2 + 2as \\quad \\text{Rearranged: } a = \\frac{v^2 - u^2}{2s}, \\quad s = \\frac{v^2 - u^2}{2a}',
+              plain: '(final speed)² = (initial speed)² + (2 × acceleration × distance moved)',
+            },
+          },
+          {
+            block_type: 'common_mistakes',
+            page: 19,
+            content: {
+              title: 'Common exam mistakes',
+              items: [
+                'Not converting km/h, minutes or grams before calculating.',
+                'Averaging two speeds instead of using total distance ÷ total time.',
+                'Writing a deceleration as a positive value in v² = u² + 2as.',
+                'Forgetting the square root after finding v².',
+                'Confusing a horizontal line on a d–t graph (stationary) with a v–t graph (constant velocity).',
+                'Missing units or giving the wrong unit (m/s instead of m/s²).',
+              ],
+            },
+          },
+        ],
+        formulas: [
+          { title: 'Average speed', equation_latex: 'v = \\frac{s}{t}', equation_plain: 'v = s ÷ t', units_note: 'm/s = m ÷ s', source_page_number: 6 },
+          { title: 'Acceleration', equation_latex: 'a = \\frac{v - u}{t}', equation_plain: 'a = (v - u) ÷ t', units_note: 'm/s²', source_page_number: 10 },
+          { title: 'Motion equation (no time)', equation_latex: 'v^2 = u^2 + 2as', equation_plain: 'v² = u² + 2as', units_note: 'v, u in m/s; a in m/s²; s in m', source_page_number: 17 },
+        ],
+        numericals: [
+          {
+            title: 'Braking distance with deceleration',
+            problem_statement: 'A car at 20 m/s brakes with a deceleration of 5 m/s² until it stops. Calculate the braking distance.',
+            formula_used: 'v² = u² + 2as',
+            solution_steps: ['u = 20 m/s, v = 0 m/s, a = -5 m/s²', '0² = 20² + 2 × (-5) × s', '0 = 400 - 10s', 's = 400 ÷ 10 = 40 m'],
+            final_answer: '40 m',
+            difficulty: 'medium',
+            source_page_number: 17,
+          },
+        ],
+        practicals: [
+          {
+            title: '1.5 Practical: Investigate the motion of everyday objects',
+            aim: 'Investigation A: Find how the average speed of a toy car depends on the height (slope) of a ramp. Investigation B: Tennis ball dropped from a height.',
+            apparatus: ['ramp', 'toy car', 'books or clamp stand', 'metre rule', 'stopwatch (or light gates and data logger)', 'masking tape'],
+            variables_json: { independent: 'Height of the ramp', dependent: 'Average speed of the car', control: 'Same car, same ramp surface, same start line, same release method, same distance' },
+            method_steps: [
+              'Set the ramp at a fixed height. Mark a start line and a finish line with masking tape.',
+              'Measure the distance between the lines with the metre rule.',
+              'Release the car (do not push) from the start line and start the stopwatch.',
+              'Stop the stopwatch when the front of the car crosses the finish line.',
+              'Repeat 3 times and calculate the mean time.',
+              'Calculate average speed = distance ÷ mean time.',
+              'Increase the ramp height and repeat.',
+            ],
+            errors_improvements: [
+              { problem: 'Human reaction time (about 0.2 s)', improvement: 'Use light gates and a data logger' },
+              { problem: 'Parallax when reading the rule', improvement: 'Read at eye level' },
+              { problem: 'Car veers off the track', improvement: 'Use a guide rail or a straight channel' },
+            ],
+            safety_notes: ['Keep the floor clear so no one trips on falling objects.', 'Do not stand under the dropping ball.'],
+            source_page_number: 8,
+          },
+        ],
+        flashcards: [
+          { front_text: 'What does the gradient of a distance–time graph represent?', back_text: 'Speed (change in distance ÷ change in time).' },
+          { front_text: 'What does the area under a velocity–time graph represent?', back_text: 'Distance travelled.' },
+          { front_text: 'How do you convert km/h to m/s?', back_text: 'Divide by 3.6 (e.g. 72 km/h ÷ 3.6 = 20 m/s).' },
+        ],
+        questions: [
+          {
+            prompt: 'A horizontal line above the time axis on a velocity–time graph represents:',
+            explanation: 'On a v–t graph, a horizontal line above zero means constant velocity (a = 0). On a d–t graph it means stationary.',
+            options: [
+              { label: 'A', text: 'Stationary object', is_correct: false },
+              { label: 'B', text: 'Constant velocity (a = 0)', is_correct: true },
+              { label: 'C', text: 'Constant acceleration', is_correct: false },
+              { label: 'D', text: 'Deceleration', is_correct: false },
+            ],
+          },
+          {
+            prompt: 'A car accelerates from rest at 3 m/s² over 24 m. What is its final speed?',
+            explanation: 'v² = u² + 2as = 0 + 2 × 3 × 24 = 144, so v = √144 = 12 m/s.',
+            options: [
+              { label: 'A', text: '144 m/s', is_correct: false },
+              { label: 'B', text: '12 m/s', is_correct: true },
+              { label: 'C', text: '72 m/s', is_correct: false },
+              { label: 'D', text: '6 m/s', is_correct: false },
+            ],
+          },
+        ],
+      },
+      {
+        topic_number: 'Topic 1(c)',
+        title: 'Forces, and Shape',
+        slug: 'forces-and-shape',
+        pdf_filename: 'Topic 1(c) - Forces, and Shape.pdf',
+        page_count: 22,
+        estimated_read_minutes: 20,
+        overview: 'Effects of forces (1.11), contact and non-contact forces (1.12), scalars and vectors (1.13–1.14), resultant force (1.15), friction (1.16), Hooke’s law practical (1.17–1.18), and elastic behaviour (1.19).',
+        subtopics: [
+          { spec_code: '1.11', title: 'Effects of forces', slug: 'effects-of-forces' },
+          { spec_code: '1.12', title: 'Types of force', slug: 'types-of-force' },
+          { spec_code: '1.13', title: 'Vector and scalar quantities', slug: 'vector-and-scalar' },
+          { spec_code: '1.14', title: 'Force is a vector quantity', slug: 'force-is-a-vector' },
+          { spec_code: '1.15', title: 'Resultant force of forces acting along a line', slug: 'resultant-force' },
+          { spec_code: '1.16', title: 'Friction', slug: 'friction' },
+          { spec_code: '1.17', title: 'Practical: extension and applied force', slug: 'practical-extension-force' },
+          { spec_code: '1.18', title: 'Hooke’s law', slug: 'hookes-law' },
+          { spec_code: '1.19', title: 'Elastic behaviour', slug: 'elastic-behaviour' },
+        ],
+        blocks: [
+          { block_type: 'heading', page: 2, content: { level: 2, text: '1.11 Effects of forces' } },
+          { block_type: 'definition', page: 2, content: { term: 'Force', text: 'A force is a push or a pull that acts on a body because of an interaction with another body. Force is measured in newtons (N) using a newtonmeter (force meter).' } },
+          {
+            block_type: 'important_note',
+            page: 2,
+            content: {
+              title: 'Three effects of a force',
+              items: ['Change of speed (accelerates or decelerates)', 'Change of shape (stretched, compressed, bent or twisted)', 'Change of direction (turns or bounces off in a new direction)'],
+            },
+          },
+          { block_type: 'heading', page: 4, content: { level: 2, text: '1.12 Types of force' } },
+          {
+            block_type: 'table',
+            page: 4,
+            content: {
+              caption: 'Contact and non-contact forces',
+              headers: ['Type', 'Description', 'Examples'],
+              rows: [
+                ['Contact forces', 'Act only when the bodies are touching.', 'Friction, air resistance, tension, normal reaction, upthrust, push and pull'],
+                ['Non-contact forces', 'Act at a distance, with no touching.', 'Gravitational, electrostatic, magnetic'],
+              ],
+            },
+          },
+          { block_type: 'heading', page: 7, content: { level: 2, text: '1.13 Vector and scalar quantities' } },
+          {
+            block_type: 'definition',
+            page: 7,
+            content: { term: 'Scalar vs Vector', text: 'A scalar quantity has size (magnitude) only. A vector quantity has size (magnitude) and direction.' },
+          },
+          {
+            block_type: 'table',
+            page: 7,
+            content: {
+              caption: 'Scalars vs Vectors',
+              headers: ['Scalars', 'Vectors'],
+              rows: [
+                ['distance', 'displacement'],
+                ['speed', 'velocity'],
+                ['mass', 'force (including weight)'],
+                ['time', 'acceleration'],
+                ['energy', 'momentum'],
+                ['temperature', 'gravitational field strength'],
+              ],
+            },
+          },
+          { block_type: 'heading', page: 11, content: { level: 2, text: '1.15 Resultant force of forces acting along a line' } },
+          { block_type: 'definition', page: 11, content: { term: 'Resultant force', text: 'The resultant force is the single force that has the same effect as all the forces acting on the body together.' } },
+          { block_type: 'heading', page: 19, content: { level: 2, text: '1.18 Hooke’s law & 1.19 Elastic behaviour' } },
+          {
+            block_type: 'equation',
+            page: 19,
+            content: {
+              label: 'Hooke’s law',
+              latex: 'F = k \\times x',
+              plain: 'The extension of a spring is directly proportional to the force applied, provided the limit of proportionality is not exceeded. F = k × x (F = force in N, x = extension, k = spring constant).',
+            },
+          },
+          {
+            block_type: 'definition',
+            page: 20,
+            content: { term: 'Elastic behaviour', text: 'Elastic behaviour is the ability of a material to recover its original shape after the forces causing the deformation have been removed.' },
+          },
+          {
+            block_type: 'common_mistakes',
+            page: 22,
+            content: {
+              title: 'Common exam mistakes',
+              items: [
+                'Giving a force without a direction (for example “10 N” instead of “10 N to the left”).',
+                'Writing that zero resultant force means “no forces”. It means the forces are balanced.',
+                'Writing that balanced forces mean the object is stationary. It could also be moving at constant speed in a straight line.',
+                'Using the total length of the spring instead of the extension in Hooke’s law calculations.',
+              ],
+            },
+          },
+        ],
+        formulas: [
+          { title: 'Hooke’s law', equation_latex: 'F = k \\times x', equation_plain: 'F = k × x', units_note: 'F in N, x = extension (m or cm), k in N/m or N/cm', source_page_number: 19 },
+        ],
+        numericals: [
+          {
+            title: 'Spring extension & permanent deformation',
+            problem_statement: 'A spring has an original length of 10.0 cm. After an 8 N load is added and removed, its length is 10.6 cm. State the permanent extension and explain what happened.',
+            formula_used: 'extension = new length - original length',
+            solution_steps: ['Permanent extension = 10.6 - 10.0 = 0.6 cm', 'It does not return to 10.0 cm, so the elastic limit was passed (plastic behaviour).'],
+            final_answer: '0.6 cm permanent extension',
+            difficulty: 'easy',
+            source_page_number: 21,
+          },
+        ],
+        practicals: [
+          {
+            title: '1.17 Practical: extension and applied force',
+            aim: 'Investigate how the extension of a helical spring, a metal wire and a rubber band varies with the force applied.',
+            apparatus: ['Clamp stand with boss and clamp', 'helical spring (or wire, or rubber band)', 'slotted masses and mass hanger (100 g = 1 N)', 'metre rule', 'set square or pointer', 'safety goggles'],
+            variables_json: { independent: 'Force applied (weight of masses added)', dependent: 'Extension of the spring, wire or rubber band', control: 'Same spring, same ruler, same starting position' },
+            method_steps: [
+              'Hang the spring from the clamp and place the metre rule vertically next to it.',
+              'Measure the original length of the spring with no load.',
+              'Add a 100 g mass (1 N), wait until still, and read the new length at eye level.',
+              'Calculate extension = new length − original length.',
+              'Repeat by adding masses one at a time, then remove masses to check if it returns to original length.',
+              'Plot force (y-axis) against extension (x-axis).',
+            ],
+            errors_improvements: [
+              { problem: 'Parallax error', improvement: 'Read the pointer at eye level using a set square' },
+              { problem: 'Spring oscillating', improvement: 'Wait for the spring to stop moving before each reading' },
+            ],
+            safety_notes: ['Wear safety goggles: a wire or spring can snap and fly up.', 'Put a tray of soft material under the masses.'],
+            source_page_number: 16,
+          },
+        ],
+        flashcards: [
+          { front_text: 'State Hooke’s law.', back_text: 'The extension of a spring is directly proportional to the force applied, provided the limit of proportionality is not exceeded (F = k × x).' },
+          { front_text: 'What is the difference between elastic and plastic deformation?', back_text: 'Elastic: returns to original shape when force is removed. Plastic: stays permanently deformed.' },
+        ],
+        questions: [
+          {
+            prompt: 'Which list contains only vector quantities?',
+            explanation: 'Displacement, velocity, force, acceleration, momentum and gravitational field strength are vectors.',
+            options: [
+              { label: 'A', text: 'Mass, speed, energy', is_correct: false },
+              { label: 'B', text: 'Displacement, velocity, force', is_correct: true },
+              { label: 'C', text: 'Distance, acceleration, time', is_correct: false },
+              { label: 'D', text: 'Temperature, weight, mass', is_correct: false },
+            ],
+          },
+        ],
+      },
+      {
+        topic_number: 'Topic 1(c) cont.',
+        title: 'Forces and Motion',
+        slug: 'forces-and-motion',
+        pdf_filename: 'Topic 1(c) continued - Forces and Motion.pdf',
+        page_count: 13,
+        estimated_read_minutes: 15,
+        overview: 'Newton’s second law F = ma (1.20), weight W = mg (1.21), stopping distance (1.22), factors affecting stopping distance (1.23), and falling objects / terminal velocity (1.24).',
+        subtopics: [
+          { spec_code: '1.20', title: 'Force, mass and acceleration (F = ma)', slug: 'force-mass-acceleration' },
+          { spec_code: '1.21', title: 'Weight, mass and gravitational field strength (W = mg)', slug: 'weight-mass-g' },
+          { spec_code: '1.22', title: 'Stopping distance', slug: 'stopping-distance' },
+          { spec_code: '1.23', title: 'Factors affecting stopping distance', slug: 'factors-stopping-distance' },
+          { spec_code: '1.24', title: 'Falling objects and terminal velocity', slug: 'terminal-velocity' },
+        ],
+        blocks: [
+          { block_type: 'heading', page: 2, content: { level: 2, text: '1.20 Force, mass and acceleration' } },
+          {
+            block_type: 'equation',
+            page: 2,
+            content: {
+              label: 'Newton’s Second Law',
+              latex: 'F = m \\times a \\quad \\text{Rearranged: } a = \\frac{F}{m}, \\quad m = \\frac{F}{a}',
+              plain: 'unbalanced (resultant) force = mass × acceleration (F = m × a)',
+            },
+          },
+          { block_type: 'heading', page: 4, content: { level: 2, text: '1.21 Weight, mass and gravitational field strength' } },
+          {
+            block_type: 'equation',
+            page: 4,
+            content: {
+              label: 'Weight equation',
+              latex: 'W = m \\times g \\quad (\\text{on Earth } g \\approx 10\\text{ N/kg})',
+              plain: 'weight = mass × gravitational field strength (W = m × g)',
+            },
+          },
+          { block_type: 'heading', page: 6, content: { level: 2, text: '1.22–1.23 Stopping distance' } },
+          {
+            block_type: 'equation',
+            page: 6,
+            content: {
+              label: 'Stopping distance',
+              latex: '\\text{stopping distance} = \\text{thinking distance} + \\text{braking distance}',
+              plain: 'thinking distance = speed × reaction time; braking distance found via v² = u² + 2as',
+            },
+          },
+          {
+            block_type: 'table',
+            page: 9,
+            content: {
+              caption: 'Factors affecting stopping distance',
+              headers: ['Factor', 'Effect', 'Explanation'],
+              rows: [
+                ['Speed', 'Increases both thinking and braking distance', 'Covers more distance in reaction time; braking distance ∝ speed² (double speed → 4× braking distance)'],
+                ['Reaction time', 'Increases thinking distance only', 'Increased by tiredness, alcohol, drugs, medicines, mobile phone distractions'],
+                ['Mass of vehicle', 'Increases braking distance only', 'Larger mass gives smaller deceleration (a = F ÷ m) for same braking force'],
+                ['Road condition / tyres / brakes', 'Increases braking distance only', 'Wet/icy roads, worn tyres, or worn brakes give smaller braking force'],
+              ],
+            },
+          },
+          { block_type: 'heading', page: 11, content: { level: 2, text: '1.24 Falling objects and terminal velocity' } },
+          {
+            block_type: 'important_note',
+            page: 11,
+            content: {
+              title: 'At terminal velocity',
+              items: [
+                'At the start: air resistance = 0 N, resultant force = weight, acceleration = g (10 m/s²).',
+                'As speed increases, air resistance increases, so resultant force and acceleration decrease.',
+                'At terminal velocity: air resistance = weight, resultant force = 0 N, acceleration = 0 m/s² (constant speed).',
+                'When a parachute opens, area is much bigger so air resistance > weight, resultant force is upwards, and the skydiver decelerates to a new lower terminal velocity.',
+              ],
+            },
+          },
+          {
+            block_type: 'common_mistakes',
+            page: 13,
+            content: {
+              title: 'Common exam mistakes',
+              items: [
+                'Using a single force in F = ma instead of the resultant force.',
+                'Saying that at terminal velocity “there are no forces”. There are two forces and they are balanced.',
+                'Saying that doubling the speed doubles the braking distance. It makes it four times greater.',
+              ],
+            },
+          },
+        ],
+        formulas: [
+          { title: 'Resultant force', equation_latex: 'F = m \\times a', equation_plain: 'F = m × a', units_note: 'N = kg × m/s²', source_page_number: 2 },
+          { title: 'Weight', equation_latex: 'W = m \\times g', equation_plain: 'W = m × g', units_note: 'N = kg × N/kg', source_page_number: 4 },
+        ],
+        numericals: [
+          {
+            title: 'Rocket upward acceleration with weight',
+            problem_statement: 'A rocket of mass 2000 kg has an upward thrust of 50 000 N (g = 10 N/kg). Calculate its upward acceleration.',
+            formula_used: 'W = mg; a = F_resultant ÷ m',
+            solution_steps: ['Weight = 2000 × 10 = 20 000 N down', 'Resultant = 50 000 − 20 000 = 30 000 N up', 'a = 30 000 ÷ 2000 = 15 m/s² upwards'],
+            final_answer: '15 m/s² upwards',
+            difficulty: 'medium',
+            source_page_number: 3,
+          },
+        ],
+        practicals: [],
+        flashcards: [
+          { front_text: 'What happens to braking distance if speed doubles?', back_text: 'Braking distance becomes four times greater (s ∝ v²).' },
+          { front_text: 'Why does a skydiver reach terminal velocity?', back_text: 'Air resistance increases with speed until it equals weight; resultant force is 0 N so acceleration is 0.' },
+        ],
+        questions: [
+          {
+            prompt: 'Which factor increases ONLY the thinking distance?',
+            explanation: 'Reaction time (e.g. tiredness, alcohol, distractions) increases thinking distance only.',
+            options: [
+              { label: 'A', text: 'Icy road surface', is_correct: false },
+              { label: 'B', text: 'Worn brake pads', is_correct: false },
+              { label: 'C', text: 'Driver tiredness', is_correct: true },
+              { label: 'D', text: 'Greater vehicle mass', is_correct: false },
+            ],
+          },
+        ],
+      },
+      {
+        topic_number: 'Topic 4',
+        title: 'Momentum and Newton’s Third Law',
+        slug: 'momentum-and-newtons-third-law',
+        pdf_filename: 'Topic 4 - Momentum and Newtons Third Law.pdf',
+        page_count: 15,
+        estimated_read_minutes: 16,
+        overview: 'Momentum p = mv (1.25P), momentum and safety features (1.26P), conservation of momentum (1.27P), force and change in momentum (1.28P), and Newton’s third law (1.29P).',
+        subtopics: [
+          { spec_code: '1.25P', title: 'Momentum', slug: 'momentum' },
+          { spec_code: '1.26P', title: 'Use the idea of momentum to explain safety features', slug: 'momentum-safety-features' },
+          { spec_code: '1.27P', title: 'Conservation of momentum', slug: 'conservation-of-momentum' },
+          { spec_code: '1.28P', title: 'Force and change in momentum', slug: 'force-change-in-momentum' },
+          { spec_code: '1.29P', title: 'Newton’s third law', slug: 'newtons-third-law' },
+        ],
+        blocks: [
+          { block_type: 'heading', page: 2, content: { level: 2, text: '1.25P Momentum' } },
+          {
+            block_type: 'equation',
+            page: 2,
+            content: { label: 'Momentum', latex: 'p = m \\times v', plain: 'momentum = mass × velocity (kg m/s, vector)' },
+          },
+          { block_type: 'heading', page: 4, content: { level: 2, text: '1.26P Safety features & 1.28P Force' } },
+          {
+            block_type: 'equation',
+            page: 4,
+            content: { label: 'Force and change in momentum', latex: 'F = \\frac{mv - mu}{t} = \\frac{\\Delta p}{t}', plain: 'force = change in momentum ÷ time taken' },
+          },
+          {
+            block_type: 'exam_tip',
+            page: 5,
+            content: { title: 'Common mistake', text: 'Do not say safety features “reduce the momentum” or “reduce the change in momentum”. The change in momentum is the same. They increase the time, which reduces the force.' },
+          },
+          { block_type: 'heading', page: 6, content: { level: 2, text: '1.27P Conservation of momentum' } },
+          {
+            block_type: 'definition',
+            page: 6,
+            content: { term: 'Conservation of momentum', text: 'In a closed system (no external forces), the total momentum before an event = the total momentum after.' },
+          },
+          { block_type: 'heading', page: 11, content: { level: 2, text: '1.29P Newton’s third law' } },
+          {
+            block_type: 'definition',
+            page: 11,
+            content: { term: 'Newton’s third law', text: 'If object A exerts a force on object B, then object B exerts an equal and opposite force on object A. They are the same type of force and act on different objects, so they do not cancel.' },
+          },
+        ],
+        formulas: [
+          { title: 'Momentum', equation_latex: 'p = m \\times v', equation_plain: 'p = m × v', units_note: 'kg m/s (or N s)', source_page_number: 2 },
+          { title: 'Force from momentum change', equation_latex: 'F = \\frac{mv - mu}{t}', equation_plain: 'F = (mv - mu) ÷ t', units_note: 'N', source_page_number: 9 },
+        ],
+        numericals: [
+          {
+            title: 'Collision where trolleys stick together',
+            problem_statement: 'A 2 kg trolley at 3 m/s hits a 1 kg trolley at rest. They stick together. Find their combined velocity.',
+            formula_used: 'm₁u₁ + m₂u₂ = (m₁ + m₂)v',
+            solution_steps: ['Before: 2 × 3 + 1 × 0 = 6 kg m/s', 'After: (2 + 1) × v = 3v', '3v = 6 → v = 2 m/s'],
+            final_answer: '2 m/s',
+            difficulty: 'easy',
+            source_page_number: 7,
+          },
+        ],
+        practicals: [
+          {
+            title: '1.29P Practical: Demonstrate Newton’s third law',
+            aim: 'Show that when two objects interact, the forces they exert on each other are equal and opposite.',
+            apparatus: ['two newton meters (0–10 N)', 'clamp and stand', 'two dynamics trolleys', 'smooth bench', 'spring plunger'],
+            variables_json: { independent: 'Size of the pull on newton meter B', dependent: 'Readings on newton meters A and B', control: 'Same two meters, both zeroed, held horizontal' },
+            method_steps: ['Clamp newton meter A horizontally.', 'Hook newton meter B to A and pull steadily to 2.0 N, 4.0 N, 6.0 N.', 'Read both meters simultaneously.'],
+            errors_improvements: [{ problem: 'Zero error on newton meter', improvement: 'Check zero before use and correct readings' }],
+            safety_notes: ['Do not stretch a newton meter beyond its maximum reading.', 'Wear eye protection when using springs.'],
+            source_page_number: 13,
+          },
+        ],
+        flashcards: [
+          { front_text: 'How do crumple zones and airbags reduce injury?', back_text: 'They increase the collision time for the same change in momentum, so F = Δp ÷ t gives a smaller force.' },
+          { front_text: 'Why do Newton’s third law pair forces not cancel out?', back_text: 'Because they act on different objects.' },
+        ],
+        questions: [
+          {
+            prompt: 'A 0.5 kg ball hits a wall at 10 m/s and rebounds at 6 m/s in 0.02 s. What is the magnitude of the force?',
+            explanation: 'Δp = 0.5×(-6) - 0.5×10 = -8 kg m/s. F = -8 ÷ 0.02 = -400 N (400 N away from wall).',
+            options: [
+              { label: 'A', text: '100 N', is_correct: false },
+              { label: 'B', text: '200 N', is_correct: false },
+              { label: 'C', text: '400 N', is_correct: true },
+              { label: 'D', text: '800 N', is_correct: false },
+            ],
+          },
+        ],
+      },
+      {
+        topic_number: 'Topic 5',
+        title: 'Moments and Centre of Gravity',
+        slug: 'moments-and-centre-of-gravity',
+        pdf_filename: 'Topic 5 - Moments and Centre of Gravity.pdf',
+        page_count: 14,
+        estimated_read_minutes: 15,
+        overview: 'Moment of a force (1.30P), centre of gravity (1.31P), principle of moments (1.32P), forces on a light beam (1.33P), and plumb line / balance practical.',
+        subtopics: [
+          { spec_code: '1.30P', title: 'Moment of a force', slug: 'moment-of-a-force' },
+          { spec_code: '1.31P', title: 'Centre of gravity', slug: 'centre-of-gravity' },
+          { spec_code: '1.32P', title: 'Principle of moments', slug: 'principle-of-moments' },
+          { spec_code: '1.33P', title: 'Forces on a light beam', slug: 'forces-on-a-light-beam' },
+        ],
+        blocks: [
+          { block_type: 'heading', page: 2, content: { level: 2, text: '1.30P Moment of a force' } },
+          {
+            block_type: 'equation',
+            page: 2,
+            content: { label: 'Moment equation', latex: 'M = F \\times d', plain: 'moment = force × perpendicular distance from the pivot (Nm)' },
+          },
+          { block_type: 'heading', page: 4, content: { level: 2, text: '1.31P Centre of gravity' } },
+          { block_type: 'definition', page: 4, content: { term: 'Centre of gravity (CG)', text: 'The centre of gravity (CG) is the point through which the weight of a body appears to act. An object is stable if its centre of gravity is low and its base is wide.' } },
+          { block_type: 'heading', page: 6, content: { level: 2, text: '1.32P Principle of moments' } },
+          { block_type: 'definition', page: 6, content: { term: 'Principle of moments', text: 'For a body in equilibrium (balanced), the sum of the clockwise moments about a pivot = the sum of the anticlockwise moments about the same pivot.' } },
+          { block_type: 'heading', page: 8, content: { level: 2, text: '1.33P Forces on a light beam' } },
+          {
+            block_type: 'equation',
+            page: 8,
+            content: { label: 'Light beam equilibrium', latex: 'R(A) + R(B) = W, \\quad R(B) = \\frac{W \\times x}{L}', plain: 'Total upward force = weight of the load; take moments about one support to find the other.' },
+          },
+        ],
+        formulas: [
+          { title: 'Moment of a force', equation_latex: 'M = F \\times d', equation_plain: 'M = F × d', units_note: 'Nm (d in metres)', source_page_number: 2 },
+        ],
+        numericals: [
+          {
+            title: 'Off-centre load on a light beam',
+            problem_statement: 'A light 4.0 m beam has an 800 N load 1.0 m from support A. Find the reaction forces R(A) and R(B).',
+            formula_used: 'R(B) × L = W × x; R(A) = W - R(B)',
+            solution_steps: ['Moments about A: R(B) × 4.0 = 800 × 1.0', 'R(B) = 200 N', 'R(A) = 800 - 200 = 600 N'],
+            final_answer: 'R(A) = 600 N, R(B) = 200 N',
+            difficulty: 'medium',
+            source_page_number: 9,
+          },
+        ],
+        practicals: [
+          {
+            title: '1.31P & 1.32P Practical: Centre of gravity and principle of moments',
+            aim: 'Find the centre of gravity of an irregular card using a plumb line, and verify the principle of moments on a balanced metre rule.',
+            apparatus: ['irregular card', 'pin & clamp stand', 'plumb line', 'metre rule', 'knife-edge pivot', 'slotted masses'],
+            variables_json: { independent: 'Weight and position of masses', dependent: 'Whether the rule balances', control: 'Pivot at 50 cm mark, rule horizontal' },
+            method_steps: ['Hang card from pin with plumb line and mark vertical line from three holes; CG is where lines cross.', 'Balance metre rule at 50 cm, hang masses on both sides until horizontal, compare clockwise and anticlockwise moments.'],
+            errors_improvements: [{ problem: 'Parallax when reading distances', improvement: 'Read at eye level' }],
+            safety_notes: ['Place a tray below masses to protect feet.'],
+            source_page_number: 11,
+          },
+        ],
+        flashcards: [
+          { front_text: 'When does an object topple?', back_text: 'When the vertical line through its centre of gravity falls outside its base.' },
+        ],
+        questions: [
+          {
+            prompt: 'A 50 N force acts 40 cm perpendicularly from a pivot. What is the moment?',
+            explanation: 'Convert 40 cm to 0.40 m. M = 50 × 0.40 = 20 Nm.',
+            options: [
+              { label: 'A', text: '2000 Nm', is_correct: false },
+              { label: 'B', text: '20 Nm', is_correct: true },
+              { label: 'C', text: '125 Nm', is_correct: false },
+              { label: 'D', text: '2 Nm', is_correct: false },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    chapter_number: 2,
+    title: 'Electricity',
+    slug: 'electricity',
+    summary: 'Mains electricity, safety, power & energy, series and parallel circuits, I–V characteristics, LDRs, thermistors, and static electricity.',
+    topics: [
+      {
+        topic_number: 'Topic 6',
+        title: 'Mains Electricity',
+        slug: 'mains-electricity',
+        pdf_filename: 'Topic 6 - Mains Electricity.pdf',
+        page_count: 7,
+        estimated_read_minutes: 12,
+        overview: 'Electrical units (2.1), mains safety: insulation, earthing, fuses and circuit breakers (2.2), heating effect (2.3), power P = IV (2.4), energy E = IVt (2.5), and a.c. vs d.c. (2.6).',
+        subtopics: [
+          { spec_code: '2.1', title: 'Units', slug: 'electrical-units' },
+          { spec_code: '2.2', title: 'Mains safety: insulation, earthing, fuses and circuit breakers', slug: 'mains-safety' },
+          { spec_code: '2.3', title: 'Heating effect of a current', slug: 'heating-effect' },
+          { spec_code: '2.4', title: 'Power, current and voltage; choosing fuses', slug: 'power-and-fuses' },
+          { spec_code: '2.5', title: 'Energy transferred, current, voltage and time', slug: 'energy-transferred' },
+          { spec_code: '2.6', title: 'Alternating and direct current', slug: 'ac-and-dc' },
+        ],
+        blocks: [
+          { block_type: 'heading', page: 2, content: { level: 2, text: '2.2 Mains safety (230 V a.c., 50 Hz)' } },
+          {
+            block_type: 'important_note',
+            page: 3,
+            content: {
+              title: 'Wire colours and protection',
+              items: [
+                'Wire colours: live = brown, neutral = blue, earth = green and yellow.',
+                'The fuse and switch go in the live wire so the appliance is isolated from the 230 V supply when off or blown.',
+                'Earthing works together with a fuse: a large earth fault current melts the fuse (or trips the breaker) and cuts off the supply.',
+                'Standard domestic fuses: 3 A, 5 A, 13 A. Choose the fuse rating just above the normal working current.',
+              ],
+            },
+          },
+          { block_type: 'heading', page: 4, content: { level: 2, text: '2.3 Heating effect & 2.4 Power' } },
+          {
+            block_type: 'paragraph',
+            page: 4,
+            content: { text: 'When a current passes through a resistor, electrons collide with the ions of the metal lattice and transfer energy to the ions, which vibrate more, so the resistor gets hotter.' },
+          },
+          {
+            block_type: 'equation',
+            page: 4,
+            content: { label: 'Electrical Power & Energy', latex: 'P = I \\times V, \\quad E = I \\times V \\times t = P \\times t', plain: 'power = current × voltage; energy transferred = current × voltage × time' },
+          },
+          {
+            block_type: 'table',
+            page: 6,
+            content: {
+              caption: '2.6 Direct current (d.c.) vs Alternating current (a.c.)',
+              headers: ['Feature', 'Direct current (d.c.)', 'Alternating current (a.c.)'],
+              rows: [
+                ['Direction of current', 'Flows in one direction only', 'Repeatedly changes direction'],
+                ['Source', 'Cells and batteries', 'Mains supply (UK: 230 V, 50 Hz)'],
+                ['Graph', 'Horizontal straight line', 'Wave that goes above and below zero'],
+              ],
+            },
+          },
+        ],
+        formulas: [
+          { title: 'Electrical Power', equation_latex: 'P = I \\times V', equation_plain: 'P = I × V', units_note: 'W = A × V', source_page_number: 4 },
+          { title: 'Electrical Energy', equation_latex: 'E = I \\times V \\times t', equation_plain: 'E = I × V × t', units_note: 'J = A × V × s', source_page_number: 5 },
+        ],
+        numericals: [
+          {
+            title: 'Choosing a fuse for a 2300 W kettle',
+            problem_statement: 'A 2300 W kettle is used on 230 V mains. Calculate the working current and choose the correct fuse from 3 A, 5 A, 13 A.',
+            formula_used: 'I = P ÷ V',
+            solution_steps: ['I = 2300 ÷ 230 = 10 A', 'Choose the standard fuse just above 10 A → 13 A.'],
+            final_answer: '10 A; 13 A fuse',
+            difficulty: 'easy',
+            source_page_number: 5,
+          },
+        ],
+        practicals: [],
+        flashcards: [
+          { front_text: 'Why is a fuse placed in the live wire?', back_text: 'So the appliance is isolated from the 230 V live supply when the fuse blows.' },
+          { front_text: 'What are the UK mains voltage and frequency?', back_text: '230 V a.c. at 50 Hz.' },
+        ],
+        questions: [
+          {
+            prompt: 'A 1.5 kW heater runs for 2 minutes. How much energy is transferred?',
+            explanation: 'P = 1500 W, t = 120 s. E = P × t = 1500 × 120 = 180 000 J.',
+            options: [
+              { label: 'A', text: '3000 J', is_correct: false },
+              { label: 'B', text: '180 000 J', is_correct: true },
+              { label: 'C', text: '18 000 J', is_correct: false },
+              { label: 'D', text: '750 J', is_correct: false },
+            ],
+          },
+        ],
+      },
+      {
+        topic_number: 'Topics 7 & 8',
+        title: 'Energy and Voltage in Circuits',
+        slug: 'energy-and-voltage-in-circuits',
+        pdf_filename: 'Topics 7 and 8 - Energy and Voltage in Circuits.pdf',
+        page_count: 10,
+        estimated_read_minutes: 15,
+        overview: 'Current and charge Q = It (2.14–2.16), voltage E = QV (2.20–2.21), resistance V = IR (2.10, 2.13), series & parallel circuits (2.7–2.8, 2.17–2.19), I–V characteristics (2.9), LDRs, thermistors & LEDs (2.11–2.12).',
+        subtopics: [
+          { spec_code: '2.14–2.16', title: 'Current and charge', slug: 'current-and-charge' },
+          { spec_code: '2.20–2.21', title: 'Voltage and energy', slug: 'voltage-and-energy' },
+          { spec_code: '2.10, 2.13', title: 'Resistance and V = I × R', slug: 'resistance-ohms-law' },
+          { spec_code: '2.7–2.8, 2.17–2.19', title: 'Series and parallel circuits', slug: 'series-and-parallel' },
+          { spec_code: '2.9', title: 'Current–voltage characteristics', slug: 'iv-characteristics' },
+          { spec_code: '2.11–2.12', title: 'LDRs, thermistors, lamps and LEDs', slug: 'ldrs-thermistors-leds' },
+        ],
+        blocks: [
+          { block_type: 'heading', page: 2, content: { level: 2, text: '2.14–2.16 Current and charge & 2.20–2.21 Voltage' } },
+          {
+            block_type: 'equation',
+            page: 2,
+            content: { label: 'Charge, Voltage, and Resistance', latex: 'Q = I \\times t, \\quad E = Q \\times V, \\quad V = I \\times R', plain: 'charge = current × time; energy = charge × voltage; voltage = current × resistance' },
+          },
+          { block_type: 'heading', page: 5, content: { level: 2, text: '2.7, 2.17–2.19 Series and parallel circuits' } },
+          {
+            block_type: 'table',
+            page: 5,
+            content: {
+              caption: 'Series vs Parallel circuits',
+              headers: ['Feature', 'Series circuit', 'Parallel circuit'],
+              rows: [
+                ['Current', 'Same everywhere in the circuit', 'Splits at a junction: I = I₁ + I₂'],
+                ['Voltage', 'Shared: V = V₁ + V₂', 'Same across every branch (equal to supply)'],
+                ['Resistance', 'R = R₁ + R₂ (adding components increases R)', 'Adding branches lowers total resistance'],
+              ],
+            },
+          },
+          { block_type: 'heading', page: 7, content: { level: 2, text: '2.9 I–V characteristics & 2.11–2.12 Sensors' } },
+          {
+            block_type: 'important_note',
+            page: 7,
+            content: {
+              title: 'LDR and Thermistor behaviour',
+              items: [
+                'LDR (light-dependent resistor): resistance decreases as light intensity increases.',
+                'Thermistor: resistance decreases as temperature increases.',
+                'Filament lamp: as current increases, filament heats up, ions vibrate more, more collisions with electrons, so resistance increases.',
+              ],
+            },
+          },
+        ],
+        formulas: [
+          { title: 'Charge', equation_latex: 'Q = I \\times t', equation_plain: 'Q = I × t', units_note: 'C = A × s', source_page_number: 2 },
+          { title: 'Energy and Voltage', equation_latex: 'E = Q \\times V', equation_plain: 'E = Q × V', units_note: 'J = C × V', source_page_number: 2 },
+          { title: 'Ohm’s Law', equation_latex: 'V = I \\times R', equation_plain: 'V = I × R', units_note: 'V = A × Ω', source_page_number: 3 },
+        ],
+        numericals: [
+          {
+            title: 'Series circuit with two resistors',
+            problem_statement: 'A 12 V cell is connected to a 4 Ω and an 8 Ω resistor in series. Find the current and voltage across each resistor.',
+            formula_used: 'R = R₁ + R₂; I = V ÷ R; V = I × R',
+            solution_steps: ['R = 4 + 8 = 12 Ω', 'I = 12 ÷ 12 = 1 A', 'V₁ = 1 × 4 = 4 V; V₂ = 1 × 8 = 8 V'],
+            final_answer: 'I = 1 A, V₁ = 4 V, V₂ = 8 V',
+            difficulty: 'easy',
+            source_page_number: 6,
+          },
+        ],
+        practicals: [
+          {
+            title: '2.9 Practical: investigating current and voltage',
+            aim: 'Investigate how the current through a wire (resistor), filament lamp and diode varies with the voltage across it.',
+            apparatus: ['variable power supply', 'ammeter', 'voltmeter', 'variable resistor', 'component under test'],
+            variables_json: { independent: 'Voltage V across component', dependent: 'Current I through component', control: 'Same component, wire kept at constant temperature' },
+            method_steps: ['Connect ammeter in series and voltmeter in parallel.', 'Vary voltage in steps and record at least six pairs of V and I.', 'Reverse connections to get negative values and plot I against V.'],
+            errors_improvements: [{ problem: 'Wire heats up', improvement: 'Use small currents and switch off between readings' }],
+            safety_notes: ['Add a protective resistor in series for a diode/LED.'],
+            source_page_number: 8,
+          },
+        ],
+        flashcards: [
+          { front_text: 'What are the charge carriers in a solid metallic conductor?', back_text: 'Negatively charged free electrons.' },
+          { front_text: 'Why is domestic lighting connected in parallel?', back_text: 'Each lamp gets full mains voltage (230 V), can have its own switch, and if one fails the others stay on.' },
+        ],
+        questions: [
+          {
+            prompt: 'An LDR is connected in series with a lamp. It gets dark. What happens to the lamp?',
+            explanation: 'In the dark, LDR resistance increases, total resistance increases, so current decreases and the lamp gets dimmer.',
+            options: [
+              { label: 'A', text: 'Gets brighter', is_correct: false },
+              { label: 'B', text: 'Gets dimmer', is_correct: true },
+              { label: 'C', text: 'Stays the same', is_correct: false },
+              { label: 'D', text: 'Voltage increases across the lamp', is_correct: false },
+            ],
+          },
+        ],
+      },
+      {
+        topic_number: 'Topic 9',
+        title: 'Electric Charge',
+        slug: 'electric-charge',
+        pdf_filename: 'Topic 9 - Electric Charge.pdf',
+        page_count: 7,
+        estimated_read_minutes: 10,
+        overview: 'Conductors and insulators (2.22P), charging by friction (2.23P–2.24P), forces between charges (2.25P), electrostatic phenomena (2.26P), dangers (2.27P), and uses (2.28P).',
+        subtopics: [
+          { spec_code: '2.22P', title: 'Conductors and insulators', slug: 'conductors-and-insulators' },
+          { spec_code: '2.23P–2.24P', title: 'Charging insulators by friction & electron transfer', slug: 'charging-by-friction' },
+          { spec_code: '2.25P–2.26P', title: 'Forces between charges & electrostatic phenomena', slug: 'forces-between-charges' },
+          { spec_code: '2.27P–2.28P', title: 'Dangers and uses of electrostatic charges', slug: 'dangers-and-uses' },
+        ],
+        blocks: [
+          { block_type: 'heading', page: 2, content: { level: 2, text: '2.22P Conductors and insulators' } },
+          { block_type: 'definition', page: 2, content: { term: 'Conductor vs Insulator', text: 'A conductor allows charge to flow easily (contains free electrons, e.g. metals, graphite). An insulator does not allow charge to flow easily (electrons held in atoms, e.g. plastics, rubber, glass).' } },
+          { block_type: 'heading', page: 3, content: { level: 2, text: '2.24P Charging by loss and gain of electrons' } },
+          { block_type: 'important_note', page: 3, content: { title: 'Only electrons move', items: ['Protons stay fixed in the nucleus.', 'Gain electrons → negatively charged. Lose electrons → positively charged.', 'Like charges repel; unlike charges attract. Repulsion proves both objects are charged with the same sign.'] } },
+          { block_type: 'heading', page: 5, content: { level: 2, text: '2.27P Dangers & 2.28P Uses' } },
+          { block_type: 'paragraph', page: 5, content: { text: 'Dangers: Friction during aircraft/tanker refuelling builds up charge; a spark can ignite fuel vapour. Prevented by earthing and bonding with a conducting cable. Uses: Photocopiers, inkjet printers, electrostatic paint spraying, and smoke precipitators.' } },
+        ],
+        formulas: [],
+        numericals: [],
+        practicals: [],
+        flashcards: [
+          { front_text: 'How does a polythene rod become negatively charged when rubbed with a cloth?', back_text: 'Electrons are transferred from the cloth to the polythene rod by friction.' },
+        ],
+        questions: [
+          {
+            prompt: 'Which observation proves that two objects are both charged with the same sign?',
+            explanation: 'Attraction can happen between a charged and an uncharged object, so only repulsion proves both are charged with the same sign.',
+            options: [
+              { label: 'A', text: 'They attract each other', is_correct: false },
+              { label: 'B', text: 'They repel each other', is_correct: true },
+              { label: 'C', text: 'They pick up small pieces of paper', is_correct: false },
+              { label: 'D', text: 'A spark jumps between them', is_correct: false },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];

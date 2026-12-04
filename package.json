@@ -1,0 +1,34 @@
+{
+  "name": "acemylevels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AceMyLevels — O Level & IGCSE Educational Platform built with Next.js App Router and Supabase",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "seed:notes": "node scripts/import-notes/import-physics-notes.mjs",
+    "seed:admin": "node scripts/seed-database/create-admin.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.49.4",
+    "@tiptap/extension-link": "^2.11.5",
+    "@tiptap/extension-placeholder": "^2.11.5",
+    "@tiptap/react": "^2.11.5",
+    "@tiptap/starter-kit": "^2.11.5",
+    "katex": "^0.16.21",
+    "lucide-react": "^0.487.0",
+    "next": "^15.2.4",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sanitize-html": "^2.15.0",
+    "unpdf": "^0.12.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.22.0",
+    "eslint-config-next": "^15.2.4"
+  }
+}
