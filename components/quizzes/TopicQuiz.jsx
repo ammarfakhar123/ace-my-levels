@@ -6,8 +6,6 @@ import { CheckCircle2, XCircle, Award } from 'lucide-react';
 export default function TopicQuiz({ quiz, questions = [] }) {
   const [selected, setSelected] = useState({});
   const [submitted, setSubmitted] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [savedMsg, setSavedMsg] = useState('');
 
   if (!questions.length) return null;
 
@@ -18,50 +16,14 @@ export default function TopicQuiz({ quiz, questions = [] }) {
     return acc + (chosenId && correctOpt && chosenId === correctOpt.id ? (q.marks || 1) : 0);
   }, 0);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
-    setSaving(true);
-    const pct = totalMarks > 0 ? Math.round((score / totalMarks) * 100) : 0;
-
-    let savedRemote = false;
-    if (quiz?.id && !String(quiz.id).startsWith('local-')) {
-      try {
-        const res = await fetch('/api/quizzes/attempt', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ quizId: quiz.id, answers: selected }),
-        });
-        if (res.ok) savedRemote = true;
-      } catch {
-        // Fall back to local storage
-      }
-    }
-
-    if (!savedRemote && typeof window !== 'undefined') {
-      try {
-        const prev = JSON.parse(window.localStorage.getItem('aml_quiz_attempts') || '[]');
-        prev.unshift({
-          title: quiz?.title || 'Topic Quiz',
-          score,
-          total_marks: totalMarks,
-          percentage: pct,
-          date: new Date().toISOString(),
-        });
-        window.localStorage.setItem('aml_quiz_attempts', JSON.stringify(prev.slice(0, 20)));
-      } catch {
-        // Ignore storage errors
-      }
-    }
-
-    setSavedMsg('Quiz score saved to your Student Dashboard.');
-    setSaving(false);
   };
 
   const resetQuiz = () => {
     setSelected({});
     setSubmitted(false);
-    setSavedMsg('');
   };
 
   return (
@@ -141,9 +103,9 @@ export default function TopicQuiz({ quiz, questions = [] }) {
         })}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '1rem', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '1rem' }}>
         {!submitted ? (
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+          <button type="submit" className="btn btn-primary">
             Check Answers
           </button>
         ) : (
@@ -151,7 +113,6 @@ export default function TopicQuiz({ quiz, questions = [] }) {
             Retake Quiz
           </button>
         )}
-        {savedMsg && <span style={{ fontSize: '0.86rem', color: '#15803D', fontWeight: 600 }}>{savedMsg}</span>}
       </div>
     </form>
   );

@@ -2,6 +2,7 @@ import './globals.css';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import WhatsAppFloat from '@/components/layout/WhatsAppFloat';
 import { getSiteUrl } from '@/lib/seo/metadata';
 
 export const metadata = {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
           <Navbar />
           <main style={{ minHeight: '72vh' }}>{children}</main>
           <Footer />
+          <WhatsAppFloat />
         </ThemeProvider>
       </body>
     </html>

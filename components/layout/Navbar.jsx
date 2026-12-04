@@ -2,37 +2,30 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, Menu, X, User, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Search, Menu, X, Mail, MessageCircle, PhoneCall, ArrowRight } from 'lucide-react';
 import styles from './Navbar.module.css';
+
+const CONTACT_EMAIL = 'contact@acemylevels.com';
+const WHATSAPP_NUMBER = '97466485526';
+const WHATSAPP_DISPLAY = '+974 66485526';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
-  const [userRole, setUserRole] = useState('guest');
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const contactRef = useRef(null);
   const router = useRouter();
 
   useEffect(() => {
-    let active = true;
-    async function loadUser() {
-      try {
-        const res = await fetch('/api/auth/session');
-        if (res.ok) {
-          const data = await res.json();
-          if (active && data?.user) {
-            setIsLoggedIn(true);
-            setUserRole(data.user.role || 'student');
-            return;
-          }
-        }
-      } catch {
-        // Fallback to guest
+    const handleClickOutside = (e) => {
+      if (contactRef.current && !contactRef.current.contains(e.target)) {
+        setContactOpen(false);
       }
-    }
-    loadUser();
-    return () => { active = false; };
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   const handleSearch = (e) => {
@@ -41,8 +34,6 @@ export default function Navbar() {
     router.push(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
     setMobileOpen(false);
   };
-
-  const isStaff = ['super_admin', 'admin', 'content_editor'].includes(userRole);
 
   return (
     <header className={styles.header}>
@@ -79,26 +70,68 @@ export default function Navbar() {
         </form>
 
         <div className={styles.actions}>
-          {isStaff && (
-            <Link href="/admin" className="btn btn-outline" style={{ padding: '0.42rem 0.8rem', fontSize: '0.84rem' }}>
-              <ShieldCheck size={15} /> Admin
-            </Link>
-          )}
+          <div ref={contactRef} style={{ position: 'relative' }}>
+            <button
+              type="button"
+              onClick={() => setContactOpen((prev) => !prev)}
+              className="btn btn-outline"
+              style={{ padding: '0.44rem 0.9rem', fontSize: '0.85rem' }}
+              aria-expanded={contactOpen}
+            >
+              <PhoneCall size={15} /> Contact
+            </button>
 
-          {isLoggedIn ? (
-            <Link href="/dashboard" className="btn btn-navy" style={{ padding: '0.45rem 0.95rem', fontSize: '0.84rem' }}>
-              <User size={15} /> Dashboard
-            </Link>
-          ) : (
-            <>
-              <Link href="/login" className="btn btn-outline" style={{ padding: '0.42rem 0.85rem', fontSize: '0.84rem' }}>
-                Login
-              </Link>
-              <Link href="/o-level/physics" className="btn btn-primary" style={{ padding: '0.44rem 0.95rem', fontSize: '0.84rem' }}>
-                Start Notes <ArrowRight size={14} />
-              </Link>
-            </>
-          )}
+            {contactOpen && (
+              <div
+                style={{
+                  position: 'absolute',
+                  right: 0,
+                  top: 'calc(100% + 8px)',
+                  width: '270px',
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid #D1D5DB',
+                  borderTop: '3px solid #F2A900',
+                  borderRadius: '8px',
+                  boxShadow: '0 10px 28px rgba(11, 30, 71, 0.14)',
+                  padding: '0.9rem',
+                  zIndex: 100,
+                }}
+              >
+                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#0B1E47', marginBottom: '0.6rem' }}>
+                  Contact AceMyLevels
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn"
+                    style={{ backgroundColor: '#16A34A', color: '#FFFFFF', justifyContent: 'flex-start', fontSize: '0.84rem' }}
+                  >
+                    <MessageCircle size={16} /> WhatsApp: {WHATSAPP_DISPLAY}
+                  </a>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="btn btn-navy"
+                    style={{ justifyContent: 'flex-start', fontSize: '0.84rem' }}
+                  >
+                    <Mail size={16} /> Email: {CONTACT_EMAIL}
+                  </a>
+                  <Link
+                    href="/contact"
+                    onClick={() => setContactOpen(false)}
+                    style={{ fontSize: '0.8rem', color: '#0B1E47', fontWeight: 600, textAlign: 'center', marginTop: '0.2rem' }}
+                  >
+                    Open Contact Page →
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <Link href="/o-level/physics" className="btn btn-primary" style={{ padding: '0.44rem 0.95rem', fontSize: '0.85rem' }}>
+            Start Notes <ArrowRight size={14} />
+          </Link>
 
           <button
             type="button"
@@ -128,10 +161,7 @@ export default function Navbar() {
           <Link href="/formulas" onClick={() => setMobileOpen(false)}>Formula Sheet</Link>
           <Link href="/past-papers" onClick={() => setMobileOpen(false)}>Past Papers</Link>
           <Link href="/search" onClick={() => setMobileOpen(false)}>Search</Link>
-          {isStaff && <Link href="/admin" onClick={() => setMobileOpen(false)}>Admin Dashboard</Link>}
-          <Link href={isLoggedIn ? '/dashboard' : '/login'} onClick={() => setMobileOpen(false)}>
-            {isLoggedIn ? 'Student Dashboard' : 'Student Login'}
-          </Link>
+          <Link href="/contact" onClick={() => setMobileOpen(false)}>Contact (Email &amp; WhatsApp)</Link>
         </div>
       )}
     </header>

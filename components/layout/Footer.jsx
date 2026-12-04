@@ -8,10 +8,10 @@ export default function Footer() {
       <div className={`container ${styles.grid}`}>
         <div>
           <div className={styles.brandRow}>
-            <Image src="/logo/acemylevels-logo.png" alt="AceMyLevels O Level Physics" width={175} height={54} style={{ objectFit: 'contain' }} />
+            <Image src="/logo/acemylevels-logo.png" alt="AceMyLevels O Level Physics" width={185} height={58} style={{ objectFit: 'contain' }} />
           </div>
           <p className={styles.desc}>
-            O Level (5054) &amp; IGCSE (4PH1) Physics revision notes, formula sheets, practical guides, flashcards, and topical quizzes.
+            Free O Level (5054) &amp; IGCSE (4PH1) Physics lecture notes, formula sheets, practical guides, flashcards, and topical quizzes.
           </p>
         </div>
 
@@ -27,20 +27,21 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className={styles.heading}>Resources &amp; Portals</h3>
+          <h3 className={styles.heading}>Resources &amp; Contact</h3>
           <ul className={styles.list}>
             <li><Link href="/formulas">Formula Sheet</Link></li>
             <li><Link href="/past-papers">Past Papers</Link></li>
             <li><Link href="/search">Search Notes</Link></li>
-            <li><Link href="/login">Student Login</Link></li>
-            <li><Link href="/admin/login">Admin Portal</Link></li>
+            <li><Link href="/contact">Contact Us</Link></li>
+            <li><a href="https://wa.me/97466485526" target="_blank" rel="noopener noreferrer">WhatsApp: +974 66485526</a></li>
+            <li><a href="mailto:contact@acemylevels.com">Email: contact@acemylevels.com</a></li>
           </ul>
         </div>
       </div>
 
       <div className={styles.bottom}>
         <div className="container">
-          <p style={{ margin: 0 }}>&copy; {new Date().getFullYear()} AceMyLevels — O Level &amp; IGCSE Physics Study Portal.</p>
+          <p style={{ margin: 0 }}>&copy; {new Date().getFullYear()} AceMyLevels — O Level &amp; IGCSE Physics Notes.</p>
         </div>
       </div>
     </footer>

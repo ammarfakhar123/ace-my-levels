@@ -6,8 +6,8 @@ export default function robots() {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/o-level/', '/subjects/', '/formulas', '/past-papers'],
-        disallow: ['/admin/', '/dashboard/', '/api/', '/search', '/login', '/register', '/reset-password'],
+        allow: ['/', '/o-level/', '/subjects/', '/formulas', '/past-papers', '/contact'],
+        disallow: ['/search'],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

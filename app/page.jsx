@@ -8,7 +8,8 @@ import {
   ChevronRight,
   FileText,
   FlaskConical,
-  HelpCircle,
+  Mail,
+  MessageCircle,
 } from 'lucide-react';
 import { getSubjectBySlug } from '@/lib/database/queries';
 import { buildPageMetadata } from '@/lib/seo/metadata';
@@ -64,7 +65,7 @@ export default async function HomePage() {
                 <CheckCircle2 size={15} color="#F2A900" /> 18 Lecture Packs
               </span>
               <span className={styles.boardItem}>
-                <CheckCircle2 size={15} color="#F2A900" /> Free Guest Access
+                <CheckCircle2 size={15} color="#F2A900" /> 100% Free Notes
               </span>
               <span className={styles.boardItem}>
                 <CheckCircle2 size={15} color="#F2A900" /> Topical Quizzes
@@ -145,6 +146,7 @@ export default async function HomePage() {
           <PhysicsShelf chapters={chapters} subjectSlug="physics" />
         </section>
 
+        {/* MegaLecture-style Support / Contact CTA */}
         <section
           className="card"
           style={{
@@ -159,18 +161,27 @@ export default async function HomePage() {
         >
           <div>
             <h2 style={{ margin: '0 0 0.25rem', fontSize: '1.2rem', color: '#0B1E47' }}>
-              Ready to test yourself on O Level Physics?
+              Need help with O Level or IGCSE Physics?
             </h2>
             <p style={{ margin: 0, fontSize: '0.9rem', color: '#4B5563' }}>
-              Every topic includes flashcards and an interactive multiple-choice quiz with full explanations.
+              Message us directly on WhatsApp or Email for guidance on any topic or formula.
             </p>
           </div>
           <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-            <Link href="/o-level/physics/units-movement-and-position#practice" className="btn btn-primary">
-              <HelpCircle size={16} /> Try Topic 1 Quiz
-            </Link>
-            <Link href="/register" className="btn btn-outline">
-              Create Free Student Account
+            <a
+              href="https://wa.me/97466485526"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+              style={{ backgroundColor: '#16A34A', color: '#FFFFFF' }}
+            >
+              <MessageCircle size={16} /> WhatsApp
+            </a>
+            <a href="mailto:contact@acemylevels.com" className="btn btn-navy">
+              <Mail size={16} /> Email Us
+            </a>
+            <Link href="/contact" className="btn btn-outline">
+              Contact Details
             </Link>
           </div>
         </section>
