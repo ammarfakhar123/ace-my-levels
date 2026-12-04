@@ -171,7 +171,7 @@ export default function HeroPhysicsLab({ chapters = [] }) {
   return (
     <div ref={wrapRef} className={styles.wrap}>
       <div ref={topPillRef} className={styles.floatTopRight}>
-        <span ref={pulseDotRef} className={styles.pulseDot} /> GSAP Physics Live
+        <span ref={pulseDotRef} className={styles.pulseDot} /> Marked instantly
       </div>
 
       <div className={styles.tiltedCard}>
@@ -188,7 +188,7 @@ export default function HeroPhysicsLab({ chapters = [] }) {
             />
           </div>
           <div style={{ flex: 1 }}>
-            <div className={styles.cardEyebrow}>LECTURE PACKS 1–19 · LIVE SIMULATION</div>
+            <div className={styles.cardEyebrow}>LECTURE PACKS 1–19</div>
             <div className={styles.cardHeading}>O Level &amp; IGCSE Physics</div>
           </div>
           <button
