@@ -9,6 +9,7 @@ import { buildPageMetadata, buildCourseSchema, buildFaqSchema } from '@/lib/seo/
 import HeroPhysicsLab from '@/components/home/HeroPhysicsLab';
 import GsapHomeMotion from '@/components/home/GsapHomeMotion';
 import TopicsStripSlider from '@/components/home/TopicsStripSlider';
+import ChaptersCarousel from '@/components/home/ChaptersCarousel';
 import SpecCarousel from '@/components/home/SpecCarousel';
 import MegaPracticeSlider from '@/components/home/MegaPracticeSlider';
 import MegaEquationDeck from '@/components/home/MegaEquationDeck';
@@ -206,29 +207,16 @@ export default async function HomePage() {
       {/* Band 4: Interactive Formula & Example Deck (#0E0E0E dark) */}
       <MegaEquationDeck />
 
-      {/* Band 5: Physics Chapters Directory (#FFFFFF) */}
+      {/* Band 5: Physics Chapters Animated Carousel (#FFFFFF) */}
       <section className={styles.bandWhite}>
         <div className="container">
           <div className={styles.secEye}>Browse by chapter</div>
           <h2 className={styles.secTitle}>O Level &amp; IGCSE Physics Chapters</h2>
           <p className={styles.secSub}>
-            Jump directly into any chapter or open individual lecture packs below.
+            Explore all 5 chapters or click arrows to jump into individual lecture packs.
           </p>
 
-          <div data-gsap="reveal-grid" className="grid-3">
-            {chapters.map((ch) => (
-              <Link key={ch.id} href={`/o-level/physics#${ch.slug}`} className={styles.chapterCard}>
-                <span className={styles.chapterCircle}>0{ch.chapter_number}</span>
-                <div>
-                  <h3 style={{ margin: '0 0 4px', fontSize: '17px', color: '#0E0E0E' }}>{ch.title}</h3>
-                  <p style={{ margin: '0 0 6px', fontSize: '13.5px', color: '#6B6963' }}>{ch.summary}</p>
-                  <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#0B6A85' }}>
-                    {ch.topics?.length || 0} lecture topics →
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <ChaptersCarousel chapters={chapters} />
         </div>
       </section>
 

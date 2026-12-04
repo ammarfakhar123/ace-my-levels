@@ -63,3 +63,13 @@
   color: #6B6963;
   line-height: 1.4;
 }
+
+@media (max-width: 640px) {
+  .card {
+    width: min(76vw, 250px);
+    padding: 12px 14px;
+  }
+  .track {
+    gap: 12px;
+  }
+}

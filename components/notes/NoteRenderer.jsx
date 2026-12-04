@@ -50,6 +50,15 @@ export default function NoteRenderer({ blocks = [], richHtml = null }) {
               </ul>
             );
 
+          case 'ordered_list':
+            return (
+              <ol key={block.id} className={styles.list}>
+                {(c.items || []).map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ol>
+            );
+
           case 'definition':
             return (
               <div key={block.id} className={styles.definitionBox}>
@@ -58,7 +67,7 @@ export default function NoteRenderer({ blocks = [], richHtml = null }) {
                   <strong>{c.term || 'Definition'}</strong>
                   {pageBadge}
                 </div>
-                <p style={{ margin: 0 }}>{c.text}</p>
+                <p className={styles.preLine}>{c.text}</p>
               </div>
             );
 
@@ -133,7 +142,7 @@ export default function NoteRenderer({ blocks = [], richHtml = null }) {
                   <strong>{c.title || 'Exam Tip'}</strong>
                   {pageBadge}
                 </div>
-                <p style={{ margin: 0 }}>{c.text}</p>
+                <p className={styles.preLine}>{c.text}</p>
               </div>
             );
 
@@ -152,7 +161,7 @@ export default function NoteRenderer({ blocks = [], richHtml = null }) {
                     ))}
                   </ul>
                 ) : (
-                  <p style={{ margin: 0 }}>{c.text}</p>
+                  <p className={styles.preLine}>{c.text}</p>
                 )}
               </div>
             );
@@ -172,7 +181,7 @@ export default function NoteRenderer({ blocks = [], richHtml = null }) {
                     ))}
                   </ol>
                 ) : (
-                  <p style={{ margin: 0 }}>{c.text}</p>
+                  <p className={styles.preLine}>{c.text}</p>
                 )}
               </div>
             );
@@ -185,7 +194,7 @@ export default function NoteRenderer({ blocks = [], richHtml = null }) {
                   <strong>{c.title || 'Practical Investigation'}</strong>
                   {pageBadge}
                 </div>
-                <p style={{ margin: 0 }}>{c.text}</p>
+                <p className={styles.preLine}>{c.text}</p>
               </div>
             );
 
@@ -195,9 +204,9 @@ export default function NoteRenderer({ blocks = [], richHtml = null }) {
               <figure key={block.id} className={styles.diagramBox}>
                 {c.imageUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={c.imageUrl} alt={c.alt || c.caption || 'Physics diagram'} />
+                  <img src={c.imageUrl} alt={c.alt || c.caption || 'Physics diagram'} className={styles.diagramImg} />
                 )}
-                {c.caption && <figcaption>{c.caption}</figcaption>}
+                {c.caption && <figcaption className={styles.diagramCaption}>{c.caption}</figcaption>}
               </figure>
             );
 

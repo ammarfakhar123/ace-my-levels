@@ -86,3 +86,13 @@
 .bottomStrip a:hover {
   color: #FFD12E;
 }
+
+@media (max-width: 640px) {
+  .main {
+    padding-top: 40px;
+    gap: 26px;
+  }
+  .bottomStrip {
+    padding: 14px 0 74px;
+  }
+}

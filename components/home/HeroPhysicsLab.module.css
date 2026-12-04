@@ -199,11 +199,25 @@
 }
 
 @media (max-width: 640px) {
+  .wrap {
+    padding: 6px 0 18px;
+  }
   .tiltedCard {
     transform: none;
     padding: 16px;
   }
   .tiltedChapters {
     grid-template-columns: 1fr;
+  }
+  .floatBottomLeft {
+    left: 12px;
+    bottom: 2px;
+    font-size: 11.5px;
+    padding: 6px 12px;
+  }
+  .telemetry {
+    margin-left: 0;
+    flex-basis: 100%;
+    padding-top: 2px;
   }
 }

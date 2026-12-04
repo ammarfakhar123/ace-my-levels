@@ -165,5 +165,21 @@
 @media (max-width: 960px) {
   .grid {
     grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 50px 0;
+  }
+  .tabBar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .deckBody {
+    padding: 16px;
+  }
+  .eqBanner {
+    font-size: 12px;
   }
 }

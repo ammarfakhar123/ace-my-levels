@@ -236,7 +236,7 @@ export default function Navbar() {
               style={{ padding: '9px 16px', fontSize: '14px' }}
               aria-expanded={contactOpen}
             >
-              Contact us <ChevronDown size={15} />
+              Contact us
             </button>
 
             {contactOpen && (

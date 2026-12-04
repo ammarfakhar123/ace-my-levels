@@ -457,3 +457,41 @@
     display: none;
   }
 }
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 28px 0 0;
+  }
+  .heroGrid {
+    padding-bottom: 34px;
+    gap: 22px;
+  }
+  .heroLede {
+    font-size: 15.5px;
+    margin-bottom: 18px;
+  }
+  .heroCtas {
+    gap: 8px;
+  }
+  .heroCtas a {
+    flex: 1 1 auto;
+  }
+  .heroStats {
+    gap: 14px 20px;
+  }
+  .bandCream,
+  .bandWhite,
+  .bandDark {
+    padding: 48px 0;
+  }
+  .secTitle {
+    font-size: 26px;
+  }
+  .secSub {
+    font-size: 14.5px;
+    margin-bottom: 22px;
+  }
+  .closeBand {
+    padding: 40px 0 56px;
+  }
+}
