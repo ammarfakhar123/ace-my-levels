@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import WhatsAppFloat from '@/components/layout/WhatsAppFloat';
+import PhysicsCursor from '@/components/layout/PhysicsCursor';
 import { getSiteUrl } from '@/lib/seo/metadata';
 
 const montserrat = Montserrat({
@@ -25,8 +26,12 @@ export const metadata = {
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : undefined,
   icons: {
-    icon: '/logo/acemylevels-icon.jpg',
-    apple: '/logo/acemylevels-icon.jpg',
+    icon: [
+      { url: '/icon.jpg', type: 'image/jpeg' },
+      { url: '/logo/acemylevels-icon.jpg', type: 'image/jpeg' },
+    ],
+    shortcut: '/icon.jpg',
+    apple: '/apple-icon.jpg',
   },
 };
 
@@ -35,6 +40,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={montserrat.variable}>
       <body>
         <ThemeProvider>
+          <PhysicsCursor />
           <Navbar />
           <main style={{ minHeight: '70vh' }}>{children}</main>
           <Footer />

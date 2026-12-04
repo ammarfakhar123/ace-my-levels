@@ -1,13 +1,13 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   ArrowRight,
-  ChevronRight,
   Mail,
   MessageCircle,
 } from 'lucide-react';
 import { getSubjectBySlug } from '@/lib/database/queries';
 import { buildPageMetadata } from '@/lib/seo/metadata';
+import HeroPhysicsLab from '@/components/home/HeroPhysicsLab';
+import GsapHomeMotion from '@/components/home/GsapHomeMotion';
 import MegaPracticeSlider from '@/components/home/MegaPracticeSlider';
 import MegaEquationDeck from '@/components/home/MegaEquationDeck';
 import PhysicsShelf from '@/components/home/PhysicsShelf';
@@ -65,19 +65,21 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* Band 1: MegaLecture Hero (#FFFFFF with radial glows + tilted card + bottom boards strip) */}
+      <GsapHomeMotion />
+
+      {/* Band 1: MegaLecture Hero (#FFFFFF with radial glows + animated GSAP Physics Lab card + bottom boards strip) */}
       <section className={styles.hero}>
         <div className={`container ${styles.heroGrid}`}>
           <div>
-            <div className={styles.heroEye}>Cambridge O Level (5054) &middot; Edexcel IGCSE (4PH1) &middot; Free Notes</div>
-            <h1 className={styles.heroTitle}>
+            <div data-gsap="hero" className={styles.heroEye}>Cambridge O Level (5054) &middot; Edexcel IGCSE (4PH1) &middot; Free Notes</div>
+            <h1 data-gsap="hero" className={styles.heroTitle}>
               Go from B to A* &mdash; <span className={styles.heroHighlight}>Master O Level Physics</span>
             </h1>
-            <p className={styles.heroLede}>
+            <p data-gsap="hero" className={styles.heroLede}>
               Read all 18 structured Physics lecture packs online for free — complete with exact definitions, KaTeX equations, solved numericals, practical methods, and interactive quizzes.
             </p>
 
-            <div className={styles.heroCtas}>
+            <div data-gsap="hero" className={styles.heroCtas}>
               <Link href="#physics-shelf" className="btn btn-primary">
                 Explore Physics Notes <ArrowRight size={16} />
               </Link>
@@ -89,7 +91,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <div className={styles.heroStats}>
+            <div data-gsap="hero" className={styles.heroStats}>
               <div className={styles.statItem}>
                 <strong>5 Chapters</strong>
                 <span>Full Physics syllabus</span>
@@ -109,49 +111,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className={styles.heroVisualWrap}>
-            <div className={styles.floatTopRight}>
-              <span className={styles.pulseDot} /> Marked instantly
-            </div>
-
-            <div className={styles.tiltedCard}>
-              <div className={styles.tiltedTop}>
-                <div className={styles.badgeMask}>
-                  <Image
-                    src="/logo/acemylevels-icon.jpg"
-                    alt="AceMyLevels O Level Physics"
-                    width={64}
-                    height={64}
-                    className={styles.badgeImg}
-                    priority
-                  />
-                </div>
-                <div>
-                  <div style={{ fontSize: '12px', color: '#35C8EA', fontWeight: 700 }}>LECTURE PACKS 1–19</div>
-                  <div style={{ fontSize: '17px', fontWeight: 800 }}>O Level &amp; IGCSE Physics</div>
-                </div>
-              </div>
-
-              <ul className={styles.tiltedChapters}>
-                {chapters.map((ch) => (
-                  <li key={ch.id}>
-                    <Link href={`/o-level/physics#${ch.slug}`}>
-                      <span>Ch {ch.chapter_number}: {ch.title}</span>
-                      <ChevronRight size={15} color="#FFD12E" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
-              <Link href="/o-level/physics/units-movement-and-position" className="btn btn-primary" style={{ width: '100%' }}>
-                Start Topic 1: Units &amp; Motion <ArrowRight size={15} />
-              </Link>
-            </div>
-
-            <div className={styles.floatBottomLeft}>
-              A* from B, one topic at a time
-            </div>
-          </div>
+          <HeroPhysicsLab chapters={chapters} />
         </div>
 
         <div className={styles.boardsBar}>
@@ -179,7 +139,7 @@ export default async function HomePage() {
             Every resource is organized directly from our lecture PDFs for fast, exam-focused O Level and IGCSE revision.
           </p>
 
-          <div className="grid-4">
+          <div data-gsap="reveal-grid" className="grid-4">
             <div className={`${styles.pathCard} ${styles.pathTop}`}>
               <span className={styles.popularPill}>Most popular</span>
               <div>
@@ -240,7 +200,7 @@ export default async function HomePage() {
             Jump directly into any chapter or open individual lecture packs below.
           </p>
 
-          <div className="grid-3">
+          <div data-gsap="reveal-grid" className="grid-3">
             {chapters.map((ch) => (
               <Link key={ch.id} href={`/o-level/physics#${ch.slug}`} className={styles.chapterCard}>
                 <span className={styles.chapterCircle}>0{ch.chapter_number}</span>

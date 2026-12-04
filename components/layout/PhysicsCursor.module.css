@@ -1,0 +1,68 @@
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #35C8EA;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform;
+}
+
+.orbitArm {
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+}
+
+.electron {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #FFD12E;
+  box-shadow: 0 0 8px rgba(255, 209, 46, 0.9);
+  transform: translate(-50%, -50%);
+}
+
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #FFD12E;
+  border: 1.5px solid #0E0E0E;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0;
+  will-change: transform;
+}
+
+.ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #FFD12E;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ring,
+  .dot,
+  .ripple {
+    display: none !important;
+  }
+}
