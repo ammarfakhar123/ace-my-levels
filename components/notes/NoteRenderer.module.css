@@ -134,11 +134,11 @@
 }
 
 .table th {
-  background-color: #111F4D;
+  background-color: #0E0E0E;
   color: #FFFFFF;
   text-align: left;
   padding: 0.65rem 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .table td {

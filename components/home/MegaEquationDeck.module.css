@@ -1,0 +1,169 @@
+.section {
+  background-color: #0E0E0E;
+  color: #FFFFFF;
+  padding: 72px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 44px;
+  align-items: center;
+}
+
+.eye {
+  font-size: 14px;
+  font-weight: 700;
+  color: #35C8EA;
+  margin-bottom: 8px;
+}
+
+.heading {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #FFFFFF;
+}
+
+.body {
+  margin: 0 0 22px;
+  color: #C9CED6;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 54ch;
+}
+
+.factsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.factPill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #171717;
+  color: #D4D4D4;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.factHighlight {
+  color: #FFD12E;
+  border-color: rgba(255, 209, 46, 0.45);
+  font-weight: 700;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.whiteOutlineBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+}
+
+.whiteOutlineBtn:hover {
+  border-color: #FFD12E;
+  color: #FFD12E;
+}
+
+.deckCard {
+  background-color: #FFFFFF;
+  color: #0E0E0E;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+}
+
+.tabBar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: #FAF9F6;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.tabBtn {
+  padding: 12px 8px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6B6963;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tabBtn:hover {
+  color: #0E0E0E;
+}
+
+.tabActive {
+  color: #0E0E0E;
+  background-color: #FFFFFF;
+  border-bottom-color: #FFD12E;
+}
+
+.deckBody {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eqBanner {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #E6F7FC;
+  color: #0B6A85;
+  font-weight: 800;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.exBox {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #FAF9F6;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 13.5px;
+}
+
+.exBox p {
+  margin: 4px 0 0;
+  color: #3D3B37;
+}
+
+.tipBox {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: #FFF4D1;
+  font-size: 13px;
+  color: #0E0E0E;
+}
+
+.deckLink {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0B6A85;
+  margin-top: 2px;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

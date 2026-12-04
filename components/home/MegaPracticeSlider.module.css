@@ -1,0 +1,266 @@
+.section {
+  background-color: #0E0E0E;
+  color: #FFFFFF;
+  padding: 72px 0;
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.eye {
+  font-size: 14px;
+  font-weight: 700;
+  color: #35C8EA;
+  margin-bottom: 6px;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #FFFFFF;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arrowBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #171717;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.arrowBtn:hover {
+  border-color: #FFD12E;
+  color: #FFD12E;
+}
+
+.counter {
+  background-color: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #D4D4D4;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.tabBtn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #171717;
+  color: #D4D4D4;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tabBtn:hover {
+  border-color: #35C8EA;
+  color: #FFFFFF;
+}
+
+.tabActive {
+  background-color: #FFD12E;
+  color: #0E0E0E;
+  border-color: #FFD12E;
+}
+
+.tabActive:hover {
+  color: #0E0E0E;
+}
+
+.splitCard {
+  background-color: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.cardEye {
+  font-size: 13px;
+  font-weight: 700;
+  color: #35C8EA;
+  margin-bottom: 8px;
+}
+
+.cardTitle {
+  margin: 0 0 10px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.cardDesc {
+  margin: 0 0 22px;
+  color: #C9CED6;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.cyanOutlineBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  border: 1.5px solid #35C8EA;
+  color: #35C8EA;
+}
+
+.cyanOutlineBtn:hover {
+  background-color: rgba(53, 200, 234, 0.12);
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.darkPill {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #D4D4D4;
+}
+
+/* Interactive White MCQ Card */
+.mcqCard {
+  background-color: #FFFFFF;
+  color: #0E0E0E;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+.mcqTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.mcqTag {
+  background-color: #E6F7FC;
+  color: #0B6A85;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.resetBtn {
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6B6963;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.mcqPrompt {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0E0E0E;
+}
+
+.optList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.optBtn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  background-color: #FAF9F6;
+  color: #0E0E0E;
+  font-size: 13.8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.optBtn:hover {
+  border-color: #35C8EA;
+  background-color: #F2FBFE;
+}
+
+.optCorrect {
+  background-color: #E3F4EC;
+  border-color: #1F7A4D;
+  font-weight: 700;
+}
+
+.optWrong {
+  background-color: #FBE9E7;
+  border-color: #C8382C;
+}
+
+.explainBox {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #F2FBFE;
+  border-left: 3px solid #35C8EA;
+  font-size: 13px;
+  color: #3D3B37;
+}
+
+@media (max-width: 900px) {
+  .splitCard {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+}

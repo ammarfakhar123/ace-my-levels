@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, BookOpen, Clock, FileText, FlaskConical } from 'lucide-react';
 import { getTopicFullContent, getSubjectBySlug, getAllPublishedTopicRoutes } from '@/lib/database/queries';
 import { buildPageMetadata, buildBreadcrumbSchema, buildLearningResourceSchema } from '@/lib/seo/metadata';
-import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import NoteRenderer from '@/components/notes/NoteRenderer';
 import KatexFormula from '@/components/notes/KatexFormula';
 import FlashcardDeck from '@/components/quizzes/FlashcardDeck';
@@ -57,7 +56,7 @@ export default async function TopicDetailPage({ params }) {
   const chapters = fullSubject?.chapters || [];
 
   return (
-    <div className="container" style={{ padding: '1.5rem 1rem 3.5rem' }}>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbSchema(breadcrumbs)) }}
@@ -76,9 +75,19 @@ export default async function TopicDetailPage({ params }) {
         }}
       />
 
-      <Breadcrumbs items={breadcrumbs} />
+      {/* MegaLecture Cyan Breadcrumb Bar */}
+      <div style={{ backgroundColor: '#35C8EA', color: '#FFFFFF', padding: '10px 0', fontSize: '13.5px', fontWeight: 700, marginBottom: '1.5rem' }}>
+        <div className="container">
+          <Link href="/" style={{ color: '#FFFFFF' }}>Home</Link> &gt;{' '}
+          <Link href={`/o-level/${data.subject.slug}`} style={{ color: '#FFFFFF' }}>
+            O Level {data.subject.name}
+          </Link>{' '}
+          &gt; <span>{data.topic.title}</span>
+        </div>
+      </div>
 
-      <div className={styles.layout}>
+      <div className="container" style={{ paddingBottom: '3.5rem' }}>
+        <div className={styles.layout}>
         {/* Left Topic Index Sidebar (MegaLecture / PhysicsWithTalha style) */}
         <aside className={styles.sidebar} aria-label="Chapter and Topic navigation">
           <div className={styles.sideBox}>
@@ -112,7 +121,7 @@ export default async function TopicDetailPage({ params }) {
 
         {/* Main Lecture Sheet */}
         <article className={styles.main}>
-          <header className="card" style={{ marginBottom: '1.25rem', borderLeft: '5px solid #0B1E47' }}>
+          <header className="card" style={{ marginBottom: '1.25rem', borderLeft: '5px solid #35C8EA' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', marginBottom: '0.5rem' }}>
               <span className="badge">{data.topic.topic_number || 'Topic'}</span>
               <span className="badge badge-accent">
@@ -124,7 +133,7 @@ export default async function TopicDetailPage({ params }) {
                 </span>
               )}
             </div>
-            <h1 style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2rem)', margin: '0 0 0.4rem', color: '#0B1E47' }}>
+            <h1 style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2rem)', margin: '0 0 0.4rem', color: '#0E0E0E' }}>
               {data.topic.title}
             </h1>
             {data.topic.overview && (
@@ -142,7 +151,7 @@ export default async function TopicDetailPage({ params }) {
           {/* Subtopics Syllabus Coverage */}
           {data.subtopics.length > 0 && (
             <section className="card" style={{ marginBottom: '1.25rem' }}>
-              <h2 style={{ fontSize: '1.05rem', margin: '0 0 0.6rem', display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#0B1E47' }}>
+              <h2 style={{ fontSize: '1.05rem', margin: '0 0 0.6rem', display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#0E0E0E' }}>
                 <BookOpen size={17} /> Specification Coverage
               </h2>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
@@ -171,12 +180,12 @@ export default async function TopicDetailPage({ params }) {
           {/* Key Formulas */}
           {data.formulas.length > 0 && (
             <section className="card" id="formulas" style={{ marginTop: '1.25rem' }}>
-              <h2 style={{ fontSize: '1.25rem', margin: '0 0 0.85rem', color: '#0B1E47', borderBottom: '2px solid #F2A900', paddingBottom: '0.35rem' }}>
+              <h2 style={{ fontSize: '1.25rem', margin: '0 0 0.85rem', color: '#0E0E0E', borderBottom: '2px solid #FFD12E', paddingBottom: '0.35rem' }}>
                 Key Formulas
               </h2>
               <div className="grid-2">
                 {data.formulas.map((f) => (
-                  <div key={f.id} style={{ padding: '0.85rem', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-sm)', backgroundColor: '#F8FAFC' }}>
+                  <div key={f.id} style={{ padding: '0.85rem', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-sm)', backgroundColor: '#FAF9F6' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                       <strong>{f.title}</strong>
                       {f.units_note && <span className="badge">{f.units_note}</span>}
@@ -191,7 +200,7 @@ export default async function TopicDetailPage({ params }) {
           {/* Solved Numericals */}
           {data.numericals.length > 0 && (
             <section className="card" id="numericals" style={{ marginTop: '1.25rem' }}>
-              <h2 style={{ fontSize: '1.25rem', margin: '0 0 0.85rem', color: '#0B1E47', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+              <h2 style={{ fontSize: '1.25rem', margin: '0 0 0.85rem', color: '#0E0E0E', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                 <FileText size={19} /> Solved Numericals
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
@@ -200,7 +209,7 @@ export default async function TopicDetailPage({ params }) {
                     <h3 style={{ margin: '0 0 0.35rem', fontSize: '1.02rem' }}>{nm.title}</h3>
                     <p style={{ margin: '0 0 0.5rem' }}>{nm.problem_statement}</p>
                     {nm.formula_used && (
-                      <p style={{ margin: '0 0 0.45rem', fontSize: '0.88rem', color: '#1D4ED8' }}>
+                      <p style={{ margin: '0 0 0.45rem', fontSize: '0.88rem', color: '#0B6A85' }}>
                         <strong>Formula:</strong> {nm.formula_used}
                       </p>
                     )}
@@ -219,7 +228,7 @@ export default async function TopicDetailPage({ params }) {
           {/* Practicals */}
           {data.practicals.length > 0 && (
             <section className="card" id="practicals" style={{ marginTop: '1.25rem' }}>
-              <h2 style={{ fontSize: '1.25rem', margin: '0 0 0.85rem', color: '#0B1E47', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+              <h2 style={{ fontSize: '1.25rem', margin: '0 0 0.85rem', color: '#0E0E0E', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                 <FlaskConical size={19} /> Practical Investigations
               </h2>
               {data.practicals.map((pr) => (
@@ -261,6 +270,7 @@ export default async function TopicDetailPage({ params }) {
             )}
           </nav>
         </article>
+        </div>
       </div>
     </div>
   );

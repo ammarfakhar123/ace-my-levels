@@ -1,120 +1,108 @@
+/* Band 1: Hero (#FFFFFF with radial cyan + yellow glows) */
 .hero {
-  background: linear-gradient(115deg, #071430 0%, #0B1E47 55%, #132F6B 100%);
-  color: #FFFFFF;
-  border-bottom: 4px solid #F2A900;
-  padding: 2.75rem 0;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 88% 12%, #E6F7FC 0%, transparent 42%),
+    radial-gradient(circle at 8% 85%, #FFF4D1 0%, transparent 38%),
+    #FFFFFF;
+  padding: 56px 0 0;
 }
 
 .heroGrid {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 2.5rem;
+  grid-template-columns: 56fr 44fr;
+  gap: 48px;
   align-items: center;
+  padding-bottom: 52px;
 }
 
-.boardsBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.78rem;
+.heroEye {
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #F2A900;
-  background-color: rgba(242, 169, 0, 0.14);
-  border: 1px solid rgba(242, 169, 0, 0.45);
-  padding: 0.3rem 0.75rem;
-  border-radius: 4px;
-  margin-bottom: 1rem;
+  color: #0B6A85;
+  margin-bottom: 10px;
 }
 
 .heroTitle {
-  margin: 0 0 0.85rem;
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  margin: 0 0 16px;
+  font-size: clamp(34px, 4.8vw, 56px);
   font-weight: 800;
-  line-height: 1.15;
-  color: #FFFFFF;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #0E0E0E;
 }
 
-.heroGold {
-  color: #F2A900;
+.heroHighlight {
+  background-color: #FFF4D1;
+  padding: 0 8px;
+  border-radius: 6px;
 }
 
-.heroDesc {
-  margin: 0 0 1.5rem;
-  font-size: 1rem;
-  color: #CBD5E1;
-  max-width: 600px;
+.heroLede {
+  margin: 0 0 24px;
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: #3D3B37;
+  max-width: 56ch;
 }
 
-.ctaRow {
+.heroCtas {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  gap: 10px;
+  margin-bottom: 28px;
 }
 
-.btnGhostWhite {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.55rem 1.1rem;
-  border-radius: 4px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #FFFFFF;
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.btnGhostWhite:hover {
-  background-color: rgba(255, 255, 255, 0.16);
-  border-color: #F2A900;
-}
-
-.boardsStrip {
+.heroStats {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  font-size: 0.85rem;
+  gap: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
+}
+
+.statItem strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0E0E0E;
+}
+
+.statItem span {
+  font-size: 12.5px;
+  color: #6B6963;
   font-weight: 600;
-  color: #E2E8F0;
 }
 
-.boardItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
+/* Tilted Right Showcase Card (MegaLecture signature hero visual) */
+.heroVisualWrap {
+  position: relative;
+  padding: 14px 6px;
 }
 
-/* Right Quick-Chapter Directory Panel inside Banner */
-.heroPanel {
-  background-color: #FFFFFF;
-  color: #0B1E47;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+.tiltedCard {
+  transform: rotate(1.2deg);
+  background: linear-gradient(155deg, #171717 0%, #0E0E0E 100%);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.panelHeader {
+.tiltedTop {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.9rem 1.15rem;
-  background-color: #F8FAFC;
-  border-bottom: 1px solid #E5E7EB;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
 .badgeMask {
-  width: 54px;
-  height: 54px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid #F2A900;
+  border: 2.5px solid #FFD12E;
   background-color: #0B1E47;
   flex-shrink: 0;
 }
@@ -126,101 +114,346 @@
   transform: scale(1.06);
 }
 
-.panelTitle {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 800;
-  color: #0B1E47;
-}
-
-.panelSub {
-  margin: 0.1rem 0 0;
-  font-size: 0.78rem;
-  color: #4B5563;
-}
-
-.panelList {
+.tiltedChapters {
   list-style: none;
-  margin: 0;
+  margin: 0 0 18px;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.panelList li {
-  border-bottom: 1px solid #F1F5F9;
-}
-
-.panelList li:last-child {
-  border-bottom: none;
-}
-
-.panelLink {
+.tiltedChapters a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.62rem 1.15rem;
-  font-size: 0.86rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
   font-weight: 600;
-  color: #0B1E47;
+  color: #FFFFFF;
 }
 
-.panelLink:hover {
-  background-color: #FEF8E6;
+.tiltedChapters a:hover {
+  border-color: #35C8EA;
+  background-color: rgba(53, 200, 234, 0.12);
 }
 
-.panelFooter {
-  padding: 0.75rem 1.15rem;
-  background-color: #F8FAFC;
-  border-top: 1px solid #E5E7EB;
-}
-
-.quickLinks {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.75rem 0;
-}
-
-.quickCard {
+.floatTopRight {
+  position: absolute;
+  top: -4px;
+  right: -8px;
   background-color: #FFFFFF;
-  border: 1px solid #D1D5DB;
-  border-top: 3px solid #0B1E47;
-  border-radius: 6px;
-  padding: 1rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.quickCard:hover {
-  border-top-color: #F2A900;
-  background-color: #FFFDF7;
-}
-
-.quickCardTitle {
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
   font-weight: 700;
-  color: #0B1E47;
-  font-size: 0.98rem;
+  color: #0E0E0E;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #1FB35C;
+  display: inline-block;
+}
+
+.floatBottomLeft {
+  position: absolute;
+  bottom: -4px;
+  left: -8px;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0E0E0E;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Marquee Boards Strip (#FAF9F6) */
+.boardsBar {
+  background-color: #FAF9F6;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 14px 0;
+}
+
+.boardsInner {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 20px;
+  overflow-x: auto;
+  white-space: nowrap;
 }
 
-.quickCardDesc {
-  font-size: 0.82rem;
-  color: #4B5563;
+.boardsLabel {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0B6A85;
+  flex-shrink: 0;
 }
 
-@media (max-width: 900px) {
+.boardTag {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #3D3B37;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Shared Section Bands */
+.bandCream {
+  background-color: #FAF9F6;
+  padding: 72px 0;
+}
+
+.bandWhite {
+  background-color: #FFFFFF;
+  padding: 72px 0;
+}
+
+.bandDark {
+  background-color: #0E0E0E;
+  color: #FFFFFF;
+  padding: 72px 0;
+}
+
+.secEye {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0B6A85;
+  margin-bottom: 6px;
+}
+
+.secEyeCyan {
+  font-size: 14px;
+  font-weight: 700;
+  color: #35C8EA;
+  margin-bottom: 6px;
+}
+
+.secTitle {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #0E0E0E;
+}
+
+.secTitleWhite {
+  color: #FFFFFF;
+}
+
+.secSub {
+  margin: 0 0 32px;
+  font-size: 16.5px;
+  color: #6B6963;
+  max-width: 60ch;
+}
+
+/* Band 3: Choose How You Learn (4-col) */
+.pathCard {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pathTop {
+  border: 2px solid #FFD12E;
+  background: linear-gradient(180deg, #FFF4D1 0%, #FFFFFF 38%);
+}
+
+.popularPill {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  background-color: #FFD12E;
+  color: #0E0E0E;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.numCircle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #E6F7FC;
+  color: #0B6A85;
+  font-weight: 800;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.pathCard h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #0E0E0E;
+}
+
+.pathCard p {
+  margin: 0;
+  font-size: 14px;
+  color: #6B6963;
+}
+
+/* Band 5: Chapter Cards (#FFFFFF) */
+.chapterCard {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.chapterCard:hover {
+  border-color: #FFD12E;
+  transform: translateY(-2px);
+}
+
+.chapterCircle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #E6F7FC;
+  color: #0B6A85;
+  font-weight: 800;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chapterCard:hover .chapterCircle {
+  background-color: #FFD12E;
+  color: #0E0E0E;
+}
+
+/* Band 6: Exam Boards / Unit Monogram Cards */
+.boardCard {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #35C8EA;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.monogram {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Band 7: Three Steps Connected by #35C8EA Line */
+.stepsWrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.stepsLine {
+  position: absolute;
+  top: 15px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background-color: #35C8EA;
+  z-index: 1;
+}
+
+.stepItem {
+  position: relative;
+  z-index: 2;
+}
+
+.stepPill {
+  display: inline-block;
+  background-color: #FFD12E;
+  color: #0E0E0E;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.stepItem h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  color: #FFFFFF;
+}
+
+.stepItem p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #C9CED6;
+}
+
+/* Band 9: Closing CTA */
+.closeBand {
+  background-color: #0E0E0E;
+  color: #FFFFFF;
+  padding: 56px 0;
+}
+
+.closeFlex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
   .heroGrid {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
-  .quickLinks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 540px) {
-  .quickLinks {
+  .stepsWrap {
     grid-template-columns: 1fr;
+  }
+  .stepsLine {
+    display: none;
   }
 }

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, Menu, X, Mail, MessageCircle, PhoneCall, ArrowRight } from 'lucide-react';
+import { Search, Menu, X, Mail, MessageCircle, ChevronDown } from 'lucide-react';
 import styles from './Navbar.module.css';
 
 const CONTACT_EMAIL = 'contact@acemylevels.com';
@@ -14,6 +14,7 @@ const WHATSAPP_DISPLAY = '+974 66485526';
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const contactRef = useRef(null);
   const router = useRouter();
@@ -32,106 +33,96 @@ export default function Navbar() {
     e.preventDefault();
     if (!searchTerm.trim()) return;
     router.push(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
+    setSearchOpen(false);
     setMobileOpen(false);
   };
 
   return (
     <header className={styles.header}>
-      <div className={`container ${styles.inner}`}>
+      <div className={`ml-wrap-wide ${styles.inner}`}>
         <Link href="/" className={styles.brand} aria-label="AceMyLevels Home">
           <Image
             src="/logo/acemylevels-logo.png"
             alt="AceMyLevels — O Level Physics"
-            width={250}
-            height={78}
+            width={225}
+            height={70}
             className={styles.logoImg}
             priority
           />
         </Link>
 
         <nav className={styles.nav} aria-label="Primary navigation">
-          <Link href="/" className={styles.navLink}>Home</Link>
-          <Link href="/o-level/physics" className={styles.navLink}>O Level Notes</Link>
-          <Link href="/formulas" className={styles.navLink}>Formula Sheet</Link>
-          <Link href="/past-papers" className={styles.navLink}>Past Papers</Link>
-          <Link href="/search" className={styles.navLink}>Search</Link>
+          <Link href="/o-level/physics" className={styles.navLink}>Study notes</Link>
+          <Link href="/formulas" className={styles.navLink}>Formula sheet</Link>
+          <Link href="/#practice-tests" className={styles.navLink}>
+            Free tests <span className={styles.newBadge}>NEW</span>
+          </Link>
+          <Link href="/o-level/physics/units-movement-and-position#practicals" className={styles.navLink}>Practicals</Link>
+          <Link href="/past-papers" className={styles.navLink}>Past papers</Link>
+          <Link href="/contact" className={styles.navLink}>Contact</Link>
         </nav>
 
-        <form onSubmit={handleSearch} className={styles.searchForm} role="search">
-          <Search size={15} className={styles.searchIcon} aria-hidden="true" />
-          <input
-            type="search"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search Physics notes..."
-            aria-label="Search Physics notes"
-            className={styles.searchInput}
-          />
-        </form>
-
         <div className={styles.actions}>
+          <button
+            type="button"
+            onClick={() => setSearchOpen((prev) => !prev)}
+            className={styles.circleBtn}
+            aria-label="Search notes"
+          >
+            <Search size={17} />
+          </button>
+
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.waCircle}
+            aria-label="Chat on WhatsApp"
+            title={`WhatsApp: ${WHATSAPP_DISPLAY}`}
+          >
+            <MessageCircle size={18} />
+          </a>
+
           <div ref={contactRef} style={{ position: 'relative' }}>
             <button
               type="button"
               onClick={() => setContactOpen((prev) => !prev)}
-              className="btn btn-outline"
-              style={{ padding: '0.44rem 0.9rem', fontSize: '0.85rem' }}
+              className="btn btn-primary"
+              style={{ padding: '9px 16px', fontSize: '14px' }}
               aria-expanded={contactOpen}
             >
-              <PhoneCall size={15} /> Contact
+              Contact us <ChevronDown size={15} />
             </button>
 
             {contactOpen && (
-              <div
-                style={{
-                  position: 'absolute',
-                  right: 0,
-                  top: 'calc(100% + 8px)',
-                  width: '270px',
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #D1D5DB',
-                  borderTop: '3px solid #F2A900',
-                  borderRadius: '8px',
-                  boxShadow: '0 10px 28px rgba(11, 30, 71, 0.14)',
-                  padding: '0.9rem',
-                  zIndex: 100,
-                }}
-              >
-                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#0B1E47', marginBottom: '0.6rem' }}>
-                  Contact AceMyLevels
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <a
-                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn"
-                    style={{ backgroundColor: '#16A34A', color: '#FFFFFF', justifyContent: 'flex-start', fontSize: '0.84rem' }}
-                  >
-                    <MessageCircle size={16} /> WhatsApp: {WHATSAPP_DISPLAY}
-                  </a>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className="btn btn-navy"
-                    style={{ justifyContent: 'flex-start', fontSize: '0.84rem' }}
-                  >
-                    <Mail size={16} /> Email: {CONTACT_EMAIL}
-                  </a>
-                  <Link
-                    href="/contact"
-                    onClick={() => setContactOpen(false)}
-                    style={{ fontSize: '0.8rem', color: '#0B1E47', fontWeight: 600, textAlign: 'center', marginTop: '0.2rem' }}
-                  >
-                    Open Contact Page →
-                  </Link>
-                </div>
+              <div className={styles.contactPopover}>
+                <div className={styles.popoverTitle}>Contact AceMyLevels</div>
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn"
+                  style={{ backgroundColor: '#1F7A4D', color: '#FFFFFF', justifyContent: 'flex-start', fontSize: '13.5px', width: '100%' }}
+                >
+                  <MessageCircle size={15} /> WhatsApp: {WHATSAPP_DISPLAY}
+                </a>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="btn btn-navy"
+                  style={{ justifyContent: 'flex-start', fontSize: '13.5px', width: '100%' }}
+                >
+                  <Mail size={15} /> {CONTACT_EMAIL}
+                </a>
+                <Link
+                  href="/contact"
+                  onClick={() => setContactOpen(false)}
+                  className={styles.popoverLink}
+                >
+                  Full Contact Details →
+                </Link>
               </div>
             )}
           </div>
-
-          <Link href="/o-level/physics" className="btn btn-primary" style={{ padding: '0.44rem 0.95rem', fontSize: '0.85rem' }}>
-            Start Notes <ArrowRight size={14} />
-          </Link>
 
           <button
             type="button"
@@ -145,6 +136,22 @@ export default function Navbar() {
         </div>
       </div>
 
+      {searchOpen && (
+        <div className={styles.searchDrop}>
+          <form onSubmit={handleSearch} className={`ml-wrap-wide ${styles.searchDropForm}`}>
+            <input
+              type="search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search any O Level Physics topic, equation, or example..."
+              className="input"
+              autoFocus
+            />
+            <button type="submit" className="btn btn-primary">Search</button>
+          </form>
+        </div>
+      )}
+
       {mobileOpen && (
         <div className={styles.mobileDrawer}>
           <form onSubmit={handleSearch}>
@@ -152,15 +159,14 @@ export default function Navbar() {
               type="search"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search notes, formulas, topics..."
+              placeholder="Search notes, formulas..."
               className="input"
             />
           </form>
-          <Link href="/" onClick={() => setMobileOpen(false)}>Home</Link>
-          <Link href="/o-level/physics" onClick={() => setMobileOpen(false)}>O Level Physics Notes</Link>
-          <Link href="/formulas" onClick={() => setMobileOpen(false)}>Formula Sheet</Link>
-          <Link href="/past-papers" onClick={() => setMobileOpen(false)}>Past Papers</Link>
-          <Link href="/search" onClick={() => setMobileOpen(false)}>Search</Link>
+          <Link href="/o-level/physics" onClick={() => setMobileOpen(false)}>Study notes</Link>
+          <Link href="/formulas" onClick={() => setMobileOpen(false)}>Formula sheet</Link>
+          <Link href="/#practice-tests" onClick={() => setMobileOpen(false)}>Free tests</Link>
+          <Link href="/past-papers" onClick={() => setMobileOpen(false)}>Past papers</Link>
           <Link href="/contact" onClick={() => setMobileOpen(false)}>Contact (Email &amp; WhatsApp)</Link>
         </div>
       )}

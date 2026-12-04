@@ -1,67 +1,88 @@
 .footer {
-  margin-top: 4rem;
-  background-color: var(--bg-surface);
-  border-top: 1px solid var(--border-color);
-  padding-top: 3rem;
+  background-color: #FAF9F6;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
+  margin-top: 0;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 2.5rem;
-  padding-bottom: 2.5rem;
-}
-
-.brandRow {
+.main {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 1.125rem;
-  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 36px;
+  padding-top: 56px;
+  padding-bottom: 32px;
 }
 
-.logo {
-  border-radius: 8px;
+.brandCol {
+  flex: 1.5;
+  min-width: 240px;
 }
 
-.desc {
-  color: var(--text-secondary);
-  max-width: 340px;
-  font-size: 0.925rem;
+.blurb {
+  font-size: 13.5px;
+  color: #6B6963;
+  max-width: 320px;
   margin: 0;
 }
 
-.heading {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  margin: 0 0 0.75rem;
+.col {
+  flex: 1;
+  min-width: 170px;
 }
 
-.list {
+.colLabel {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #0B6A85;
+  margin-bottom: 12px;
+}
+
+.linkList {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+  gap: 7px;
+  font-size: 13.5px;
+  color: #3D3B37;
 }
 
-.list a:hover {
-  color: var(--color-secondary);
+.linkList a:hover {
+  color: #0B6A85;
+  text-decoration: underline;
 }
 
-.bottom {
-  border-top: 1px solid var(--border-color);
-  padding: 1rem 0;
-  font-size: 0.85rem;
-  color: var(--text-muted);
+.contactLine {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  color: #3D3B37;
 }
 
-@media (max-width: 768px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
+.legal {
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
+  padding-top: 16px;
+  padding-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #6B6963;
+}
+
+.bottomStrip {
+  background-color: #0E0E0E;
+  color: #BBBBBB;
+  font-size: 12.5px;
+  padding: 12px 0;
+}
+
+.bottomStrip a {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.bottomStrip a:hover {
+  color: #FFD12E;
 }

@@ -1,14 +1,22 @@
 import './globals.css';
+import { Montserrat } from 'next/font/google';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import WhatsAppFloat from '@/components/layout/WhatsAppFloat';
 import { getSiteUrl } from '@/lib/seo/metadata';
 
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-montserrat',
+  display: 'swap',
+});
+
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: 'AceMyLevels — O Level & IGCSE Physics Notes, Formulas & Past Papers',
+    default: 'AceMyLevels — O Level & IGCSE Physics Notes, Formulas & Practice',
     template: '%s',
   },
   description:
@@ -24,11 +32,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={montserrat.variable}>
       <body>
         <ThemeProvider>
           <Navbar />
-          <main style={{ minHeight: '72vh' }}>{children}</main>
+          <main style={{ minHeight: '70vh' }}>{children}</main>
           <Footer />
           <WhatsAppFloat />
         </ThemeProvider>
