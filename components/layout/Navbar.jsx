@@ -4,19 +4,78 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, Menu, X, Mail, MessageCircle, ChevronDown } from 'lucide-react';
+import { Search, Menu, X, Mail, MessageCircle, ChevronDown, ChevronRight } from 'lucide-react';
 import styles from './Navbar.module.css';
 
-const CONTACT_EMAIL = 'contact@acemylevels.com';
+const CONTACT_EMAIL = 'info@acemylevels.com';
 const WHATSAPP_NUMBER = '97466485526';
 const WHATSAPP_DISPLAY = '+974 66485526';
 
+const CHAPTER_MENU = [
+  {
+    number: 1,
+    title: 'Forces and Motion',
+    slug: 'forces-and-motion',
+    topics: [
+      { code: 'Topic 1', title: 'Units, Movement & Position', slug: 'units-movement-and-position' },
+      { code: 'Topic 1(c)', title: 'Forces & Shape (Hooke’s Law)', slug: 'forces-and-shape' },
+      { code: 'Topic 1(c) cont.', title: 'Forces & Motion', slug: 'forces-and-motion' },
+      { code: 'Topic 4', title: 'Momentum & Newton’s 3rd Law', slug: 'momentum-and-newtons-third-law' },
+      { code: 'Topic 5', title: 'Moments & Centre of Gravity', slug: 'moments-and-centre-of-gravity' },
+    ],
+  },
+  {
+    number: 2,
+    title: 'Electricity',
+    slug: 'electricity',
+    topics: [
+      { code: 'Topic 6', title: 'Mains Electricity', slug: 'mains-electricity' },
+      { code: 'Topics 7 & 8', title: 'Energy & Voltage in Circuits', slug: 'energy-and-voltage-in-circuits' },
+      { code: 'Topic 9', title: 'Electric Charge', slug: 'electric-charge' },
+    ],
+  },
+  {
+    number: 3,
+    title: 'Waves',
+    slug: 'waves',
+    topics: [
+      { code: 'Topic 10', title: 'Wave Properties & Speed', slug: 'waves-properties' },
+      { code: 'Topic 11', title: 'The Electromagnetic Spectrum', slug: 'electromagnetic-spectrum' },
+      { code: 'Topic 12', title: 'Light, Refraction & TIR', slug: 'light' },
+      { code: 'Topic 13', title: 'Sound & Hearing', slug: 'sound' },
+    ],
+  },
+  {
+    number: 4,
+    title: 'Energy Resources & Transfers',
+    slug: 'energy-resources-and-transfers',
+    topics: [
+      { code: 'Topic 14', title: 'Energy Transfers & Efficiency', slug: 'energy-transfers-and-efficiency' },
+      { code: 'Topic 15', title: 'Thermal Energy Transfer', slug: 'thermal-energy-transfer' },
+      { code: 'Topic 16', title: 'Work and Power', slug: 'work-and-power' },
+      { code: 'Topic 17', title: 'Energy Resources & Generation', slug: 'energy-resources-electricity-generation' },
+    ],
+  },
+  {
+    number: 5,
+    title: 'Solids, Liquids and Gases',
+    slug: 'solids-liquids-and-gases',
+    topics: [
+      { code: 'Topic 18', title: 'Density and Pressure', slug: 'density-and-pressure' },
+      { code: 'Topic 19', title: 'Change of State & SHC', slug: 'change-of-state' },
+    ],
+  },
+];
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [chaptersOpen, setChaptersOpen] = useState(false);
+  const [activeChIndex, setActiveChIndex] = useState(0);
   const [contactOpen, setContactOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const contactRef = useRef(null);
+  const chaptersRef = useRef(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -24,9 +83,23 @@ export default function Navbar() {
       if (contactRef.current && !contactRef.current.contains(e.target)) {
         setContactOpen(false);
       }
+      if (chaptersRef.current && !chaptersRef.current.contains(e.target)) {
+        setChaptersOpen(false);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') {
+        setContactOpen(false);
+        setChaptersOpen(false);
+        setSearchOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
   }, []);
 
   const handleSearch = (e) => {
@@ -36,6 +109,8 @@ export default function Navbar() {
     setSearchOpen(false);
     setMobileOpen(false);
   };
+
+  const activeChapter = CHAPTER_MENU[activeChIndex] || CHAPTER_MENU[0];
 
   return (
     <header className={styles.header}>
@@ -52,13 +127,87 @@ export default function Navbar() {
         </Link>
 
         <nav className={styles.nav} aria-label="Primary navigation">
+          {/* Chapter-wise Dropdown */}
+          <div
+            ref={chaptersRef}
+            className={styles.dropdownWrap}
+            onMouseEnter={() => setChaptersOpen(true)}
+            onMouseLeave={() => setChaptersOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setChaptersOpen((prev) => !prev)}
+              className={`${styles.navLink} ${styles.navBtn} ${chaptersOpen ? styles.navLinkActive : ''}`}
+              aria-expanded={chaptersOpen}
+            >
+              Chapters <ChevronDown size={14} />
+            </button>
+
+            {chaptersOpen && (
+              <div className={styles.chapterMenu} role="region" aria-label="Physics Chapters and Topics">
+                <div className={styles.chapterCols}>
+                  <div className={styles.chapterSidebar}>
+                    <div className={styles.dropLabel}>5 PHYSICS CHAPTERS</div>
+                    {CHAPTER_MENU.map((ch, idx) => (
+                      <button
+                        key={ch.slug}
+                        type="button"
+                        onMouseEnter={() => setActiveChIndex(idx)}
+                        onClick={() => {
+                          setActiveChIndex(idx);
+                          setChaptersOpen(false);
+                          router.push(`/o-level/physics#${ch.slug}`);
+                        }}
+                        className={`${styles.chapterItem} ${activeChIndex === idx ? styles.chapterItemActive : ''}`}
+                      >
+                        <span>Ch {ch.number}: {ch.title}</span>
+                        <ChevronRight size={14} />
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className={styles.topicPane}>
+                    <div className={styles.topicPaneHeader}>
+                      <div>
+                        <span className={styles.topicPaneEyebrow}>CHAPTER {activeChapter.number}</span>
+                        <div className={styles.topicPaneTitle}>{activeChapter.title}</div>
+                      </div>
+                      <Link
+                        href={`/o-level/physics#${activeChapter.slug}`}
+                        onClick={() => setChaptersOpen(false)}
+                        className={styles.topicPaneAll}
+                      >
+                        View chapter →
+                      </Link>
+                    </div>
+
+                    <ul className={styles.topicGrid}>
+                      {activeChapter.topics.map((t) => (
+                        <li key={t.slug}>
+                          <Link
+                            href={`/o-level/physics/${t.slug}`}
+                            onClick={() => setChaptersOpen(false)}
+                            className={styles.topicLink}
+                          >
+                            <span className={styles.topicBadge}>{t.code}</span>
+                            <span>{t.title}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
           <Link href="/o-level/physics" className={styles.navLink}>Study notes</Link>
           <Link href="/formulas" className={styles.navLink}>Formula sheet</Link>
           <Link href="/#practice-tests" className={styles.navLink}>
             Free tests <span className={styles.newBadge}>NEW</span>
           </Link>
           <Link href="/o-level/physics/units-movement-and-position#practicals" className={styles.navLink}>Practicals</Link>
-          <Link href="/past-papers" className={styles.navLink}>Past papers</Link>
+          <Link href="/past-papers" className={styles.navLink}>Exam prep</Link>
           <Link href="/contact" className={styles.navLink}>Contact</Link>
         </nav>
 
@@ -163,11 +312,25 @@ export default function Navbar() {
               className="input"
             />
           </form>
-          <Link href="/o-level/physics" onClick={() => setMobileOpen(false)}>Study notes</Link>
-          <Link href="/formulas" onClick={() => setMobileOpen(false)}>Formula sheet</Link>
-          <Link href="/#practice-tests" onClick={() => setMobileOpen(false)}>Free tests</Link>
-          <Link href="/past-papers" onClick={() => setMobileOpen(false)}>Past papers</Link>
-          <Link href="/contact" onClick={() => setMobileOpen(false)}>Contact (Email &amp; WhatsApp)</Link>
+
+          <div className={styles.mobileChTitle}>Chapters</div>
+          {CHAPTER_MENU.map((ch) => (
+            <Link
+              key={ch.slug}
+              href={`/o-level/physics#${ch.slug}`}
+              onClick={() => setMobileOpen(false)}
+              className={styles.mobileChLink}
+            >
+              Ch {ch.number}: {ch.title}
+            </Link>
+          ))}
+
+          <hr style={{ border: 'none', borderTop: '1px solid rgba(0,0,0,0.08)', margin: '4px 0' }} />
+          <Link href="/o-level/physics" onClick={() => setMobileOpen(false)}>All 18 Study Notes</Link>
+          <Link href="/formulas" onClick={() => setMobileOpen(false)}>Formula Sheet</Link>
+          <Link href="/#practice-tests" onClick={() => setMobileOpen(false)}>Free Tests</Link>
+          <Link href="/past-papers" onClick={() => setMobileOpen(false)}>Exam Prep</Link>
+          <Link href="/contact" onClick={() => setMobileOpen(false)}>Contact ({CONTACT_EMAIL})</Link>
         </div>
       )}
     </header>

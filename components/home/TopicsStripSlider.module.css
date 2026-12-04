@@ -1,0 +1,84 @@
+.bar {
+  background-color: #FAF9F6;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 12px 0;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0B6A85;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.arrowBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  background-color: #FFFFFF;
+  color: #0E0E0E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+
+.arrowBtn:hover {
+  background-color: #FFD12E;
+  border-color: #0E0E0E;
+  transform: translateY(-1px);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  font-size: 13px;
+  font-weight: 700;
+  color: #3D3B37;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  flex-shrink: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.pill:hover {
+  border-color: #35C8EA;
+  background-color: #E6F7FC;
+  color: #08313D;
+}
+
+@media (max-width: 640px) {
+  .label {
+    display: none;
+  }
+}

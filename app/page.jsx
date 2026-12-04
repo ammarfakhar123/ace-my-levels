@@ -5,9 +5,11 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { getSubjectBySlug } from '@/lib/database/queries';
-import { buildPageMetadata } from '@/lib/seo/metadata';
+import { buildPageMetadata, buildCourseSchema, buildFaqSchema } from '@/lib/seo/metadata';
 import HeroPhysicsLab from '@/components/home/HeroPhysicsLab';
 import GsapHomeMotion from '@/components/home/GsapHomeMotion';
+import TopicsStripSlider from '@/components/home/TopicsStripSlider';
+import SpecCarousel from '@/components/home/SpecCarousel';
 import MegaPracticeSlider from '@/components/home/MegaPracticeSlider';
 import MegaEquationDeck from '@/components/home/MegaEquationDeck';
 import PhysicsShelf from '@/components/home/PhysicsShelf';
@@ -16,21 +18,36 @@ import styles from './page.module.css';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'AceMyLevels — Free O Level & IGCSE Physics Notes, Formulas & Practice',
+  title: 'AceMyLevels — Free O Level Physics (5054) & IGCSE (4PH1) Notes, Formulas & Practice',
   description:
-    'Free O Level (5054) and IGCSE (4PH1) Physics lecture notes, formula sheets, worked examples, practical guides, flashcards, and quizzes.',
+    'Complete free O Level Physics (5054) and Edexcel IGCSE (4PH1) exam preparation: 5 chapters, 18 structured lecture packs (Topics 1–19), 30 KaTeX equations, solved numericals, ATP practical guides, flashcards, and instant quizzes.',
   path: '/',
 });
 
 const SPEC_UNITS = [
-  { code: '5054', title: 'Cambridge O Level', sub: 'Full 5054 Physics syllabus', bg: '#E6F7FC', fg: '#0B6A85', border: '#35C8EA', href: '/o-level/physics' },
+  { code: '5054', title: 'Cambridge O Level', sub: 'Core 5054 Physics exam preparation', bg: '#E6F7FC', fg: '#0B6A85', border: '#35C8EA', href: '/o-level/physics' },
   { code: '4PH1', title: 'Edexcel IGCSE', sub: 'Topics 1–19 structured packs', bg: '#FFF4D1', fg: '#0E0E0E', border: '#FFD12E', href: '/o-level/physics' },
-  { code: 'T1–5', title: 'Forces & Motion', sub: 'Kinematics, Hooke’s law, moments', bg: '#E3F4EC', fg: '#1F7A4D', border: '#1F7A4D', href: '/o-level/physics#forces-and-motion' },
-  { code: 'T6–9', title: 'Electricity', sub: 'Mains, circuits, I–V, static charge', bg: '#E6F7FC', fg: '#0B6A85', border: '#35C8EA', href: '/o-level/physics#electricity' },
-  { code: 'T10–13', title: 'Waves, Light & Sound', sub: 'v=fλ, Doppler, TIR, hearing', bg: '#FFF4D1', fg: '#0E0E0E', border: '#FFD12E', href: '/o-level/physics#waves' },
-  { code: 'T14–17', title: 'Energy & Power', sub: 'Sankey, thermal transfer, GPE & KE', bg: '#FBE9E7', fg: '#C8382C', border: '#C8382C', href: '/o-level/physics#energy-resources-and-transfers' },
-  { code: 'T18–19', title: 'Solids, Liquids & Gases', sub: 'Density, pressure, specific heat', bg: '#E3F4EC', fg: '#1F7A4D', border: '#1F7A4D', href: '/o-level/physics#solids-liquids-and-gases' },
-  { code: 'ATP', title: 'Paper 4 Practicals', sub: 'Apparatus, variables & errors', bg: '#E6F7FC', fg: '#0B6A85', border: '#35C8EA', href: '/o-level/physics/units-movement-and-position#practicals' },
+  { code: 'CH 1', title: 'Forces & Motion', sub: 'Kinematics, Hooke’s law, momentum, moments', bg: '#E3F4EC', fg: '#1F7A4D', border: '#1F7A4D', href: '/o-level/physics#forces-and-motion' },
+  { code: 'CH 2', title: 'Electricity', sub: 'Mains safety, circuits, I–V curves, charge', bg: '#E6F7FC', fg: '#0B6A85', border: '#35C8EA', href: '/o-level/physics#electricity' },
+  { code: 'CH 3', title: 'Waves, Light & Sound', sub: 'v = fλ, Doppler effect, EM spectrum, TIR', bg: '#FFF4D1', fg: '#0E0E0E', border: '#FFD12E', href: '/o-level/physics#waves' },
+  { code: 'CH 4', title: 'Energy & Transfers', sub: 'Sankey, conduction, convection, GPE & KE', bg: '#FBE9E7', fg: '#C8382C', border: '#C8382C', href: '/o-level/physics#energy-resources-and-transfers' },
+  { code: 'CH 5', title: 'Solids, Liquids & Gases', sub: 'Density, pressure, changes of state, SHC', bg: '#E3F4EC', fg: '#1F7A4D', border: '#1F7A4D', href: '/o-level/physics#solids-liquids-and-gases' },
+  { code: 'ATP', title: 'Paper 4 Practicals', sub: '5 full investigations: variables & errors', bg: '#E6F7FC', fg: '#0B6A85', border: '#35C8EA', href: '/o-level/physics/units-movement-and-position#practicals' },
+];
+
+const PREP_FAQS = [
+  {
+    q: 'Are all O Level Physics lecture packs free to read without logging in?',
+    a: 'Yes. All 5 chapters and 18 Physics lecture packs (Topics 1–19), along with 30 formulas, worked numericals, ATP practicals, flashcards, and topical MCQs, are 100% free with zero sign-up required.',
+  },
+  {
+    q: 'Which exam syllabi do these O Level Physics notes cover?',
+    a: 'Our lecture notes by Zain Ul Qamar are written for Pearson Edexcel IGCSE Physics (4PH1) and Cambridge O Level Physics (5054) across Forces and Motion, Electricity, Waves, Energy Transfers, and Solids, Liquids & Gases.',
+  },
+  {
+    q: 'How should I revise formulas and numericals for Paper 1 & Paper 2?',
+    a: 'Start with each topic’s lecture sheet to learn command-word definitions, practise the worked numericals inside our 30-formula directory, and test yourself with the instant-marked MCQs and 25 flashcards.',
+  },
 ];
 
 export default async function HomePage() {
@@ -65,18 +82,26 @@ export default async function HomePage() {
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildCourseSchema()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqSchema(PREP_FAQS)) }}
+      />
       <GsapHomeMotion />
 
-      {/* Band 1: MegaLecture Hero (#FFFFFF with radial glows + animated GSAP Physics Lab card + bottom boards strip) */}
+      {/* Band 1: MegaLecture Hero (#FFFFFF with radial glows + Physics Lab card + Topics slider) */}
       <section className={styles.hero}>
         <div className={`container ${styles.heroGrid}`}>
           <div>
-            <div data-gsap="hero" className={styles.heroEye}>Cambridge O Level (5054) &middot; Edexcel IGCSE (4PH1) &middot; Free Notes</div>
+            <div data-gsap="hero" className={styles.heroEye}>Cambridge O Level (5054) &middot; Edexcel IGCSE (4PH1) &middot; Free Physics Prep</div>
             <h1 data-gsap="hero" className={styles.heroTitle}>
               Go from B to A* &mdash; <span className={styles.heroHighlight}>Master O Level Physics</span>
             </h1>
             <p data-gsap="hero" className={styles.heroLede}>
-              Read all 18 structured Physics lecture packs online for free — complete with exact definitions, KaTeX equations, solved numericals, practical methods, and interactive quizzes.
+              Revise all 5 Physics chapters and 18 lecture packs online for free — complete with exam definitions, 30 KaTeX equations, solved numericals, ATP practical guides, flashcards, and MCQs.
             </p>
 
             <div data-gsap="hero" className={styles.heroCtas}>
@@ -87,26 +112,26 @@ export default async function HomePage() {
                 Take a Free Quiz
               </Link>
               <Link href="/formulas" className="btn btn-outline">
-                Formula Sheet
+                30 Formulas Sheet
               </Link>
             </div>
 
             <div data-gsap="hero" className={styles.heroStats}>
               <div className={styles.statItem}>
                 <strong>5 Chapters</strong>
-                <span>Full Physics syllabus</span>
+                <span>Topics 1–19 syllabus</span>
               </div>
               <div className={styles.statItem}>
-                <strong>18 Topics</strong>
-                <span>Original lecture notes</span>
+                <strong>18 Lecture Packs</strong>
+                <span>By Zain Ul Qamar</span>
               </div>
               <div className={styles.statItem}>
-                <strong>25+ Formulas</strong>
-                <span>With SI units</span>
+                <strong>30 Formulas</strong>
+                <span>With exact SI units</span>
               </div>
               <div className={styles.statItem}>
                 <strong>100% Free</strong>
-                <span>No sign-up needed</span>
+                <span>Notes, ATP &amp; MCQs</span>
               </div>
             </div>
           </div>
@@ -114,17 +139,7 @@ export default async function HomePage() {
           <HeroPhysicsLab chapters={chapters} />
         </div>
 
-        <div className={styles.boardsBar}>
-          <div className={`container ${styles.boardsInner}`}>
-            <span className={styles.boardsLabel}>Topics covered</span>
-            <span className={styles.boardTag}>1.1–1.10 Kinematics</span>
-            <span className={styles.boardTag}>1.11–1.24 Forces &amp; Hooke&apos;s Law</span>
-            <span className={styles.boardTag}>1.25P–1.33P Momentum &amp; Moments</span>
-            <span className={styles.boardTag}>2.1–2.28P Electricity &amp; Circuits</span>
-            <span className={styles.boardTag}>5.1–5.29P Waves, Light &amp; Sound</span>
-            <span className={styles.boardTag}>3.1–4.14P Energy, Thermal &amp; Pressure</span>
-          </div>
-        </div>
+        <TopicsStripSlider />
       </section>
 
       {/* Band 2: Free Practice Tests Slider (#0E0E0E dark) */}
@@ -217,28 +232,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Band 6: Syllabus Units & Boards Grid (#FAF9F6 cream) */}
+      {/* Band 6: Syllabus Units & Boards Slow Carousel (#FAF9F6 cream) */}
       <section className={styles.bandCream}>
         <div className="container">
           <div className={styles.secEye}>Syllabus coverage</div>
           <h2 className={styles.secTitle}>Exam boards &amp; topic packs</h2>
           <p className={styles.secSub}>
-            Aligned with Cambridge O Level (5054) and Pearson Edexcel IGCSE (4PH1) specifications.
+            Aligned with Cambridge O Level (5054) and Pearson Edexcel IGCSE (4PH1) specifications. Hover any card to pause.
           </p>
 
-          <div className="grid-4">
-            {SPEC_UNITS.map((u) => (
-              <Link key={u.title} href={u.href} className={styles.boardCard} style={{ borderLeftColor: u.border }}>
-                <span className={styles.monogram} style={{ backgroundColor: u.bg, color: u.fg }}>
-                  {u.code}
-                </span>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: '14.5px', color: '#0E0E0E' }}>{u.title}</div>
-                  <div style={{ fontSize: '12px', color: '#6B6963' }}>{u.sub}</div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <SpecCarousel items={SPEC_UNITS} />
         </div>
       </section>
 
@@ -258,27 +261,42 @@ export default async function HomePage() {
             <div className={styles.stepItem}>
               <span className={styles.stepPill}>Step 2</span>
               <h3>Revise formulas &amp; examples</h3>
-              <p>Master exact definitions, KaTeX equations, practical setups, and common mistakes.</p>
+              <p>Master exact definitions, 30 KaTeX equations, ATP practical setups, and common mistakes.</p>
             </div>
             <div className={styles.stepItem}>
               <span className={styles.stepPill}>Step 3</span>
               <h3>Test with flashcards &amp; MCQs</h3>
-              <p>Check your understanding immediately with topic flashcards and explained quizzes.</p>
+              <p>Check your understanding immediately with 25 flashcards and explained quizzes.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Band 8: MegaLecture Notes & Worksheets Shelf (#FAF9F6 cream) */}
+      {/* Band 8: MegaLecture Notes & Worksheets Shelf + Exam Prep FAQ (#FAF9F6 cream) */}
       <section id="physics-shelf" className={styles.bandCream}>
         <div className="container">
           <div className={styles.secEye}>Free resources &bull; Topics 1–19</div>
           <h2 className={styles.secTitle}>O Level Physics Notes &amp; Topic Shelf</h2>
           <p className={styles.secSub}>
-            Filter topics, expand chapters, and read complete Physics notes online with zero sign-up.
+            Filter topics, expand chapters, and read complete Physics lecture packs online with zero sign-up.
           </p>
 
           <PhysicsShelf chapters={chapters} subjectSlug="physics" />
+
+          <div style={{ marginTop: '48px', paddingTop: '32px', borderTop: '1px solid rgba(0, 0, 0, 0.08)' }}>
+            <div className={styles.secEye}>O Level Physics Preparation FAQ</div>
+            <h2 className={styles.secTitle} style={{ fontSize: '24px', marginBottom: '16px' }}>
+              Frequently asked questions
+            </h2>
+            <div className="grid-3">
+              {PREP_FAQS.map((faq) => (
+                <div key={faq.q} className="card" style={{ borderTop: '3px solid #35C8EA' }}>
+                  <h3 style={{ margin: '0 0 8px', fontSize: '15.5px', color: '#0E0E0E' }}>{faq.q}</h3>
+                  <p style={{ margin: 0, fontSize: '13.5px', color: '#6B6963', lineHeight: 1.55 }}>{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -290,7 +308,7 @@ export default async function HomePage() {
               Questions on any Physics topic?
             </h2>
             <p style={{ margin: 0, color: '#C9CED6', fontSize: '15.5px' }}>
-              Reach out directly via WhatsApp (+974 66485526) or Email (contact@acemylevels.com).
+              Reach out directly via WhatsApp (+974 66485526) or Email (info@acemylevels.com).
             </p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -303,7 +321,7 @@ export default async function HomePage() {
               <MessageCircle size={16} /> WhatsApp us
             </a>
             <a
-              href="mailto:contact@acemylevels.com"
+              href="mailto:info@acemylevels.com"
               className="btn"
               style={{ borderColor: 'rgba(255,255,255,0.35)', color: '#FFFFFF', backgroundColor: 'transparent' }}
             >

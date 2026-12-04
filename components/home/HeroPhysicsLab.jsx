@@ -375,7 +375,7 @@ export default function HeroPhysicsLab({ chapters = [] }) {
       </div>
 
       <div ref={bottomPillRef} className={styles.floatBottomLeft}>
-        {activeMode.formula} &middot; Interactive Physics
+        {activeMode.formula} &middot; O Level Physics
       </div>
     </div>
   );

@@ -4,7 +4,7 @@
 }
 
 .tiltedCard {
-  transform: rotate(1.1deg);
+  transform: none;
   background: linear-gradient(155deg, #171717 0%, #0E0E0E 100%);
   color: #FFFFFF;
   border-radius: 18px;

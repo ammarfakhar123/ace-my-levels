@@ -47,8 +47,8 @@ export default function Footer() {
           <div className={styles.colLabel}>CONTACT</div>
           <p className={styles.contactLine}>Prepared by Zain Ul Qamar</p>
           <p className={styles.contactLine}>
-            <a href="mailto:contact@acemylevels.com" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <Mail size={14} /> contact@acemylevels.com
+            <a href="mailto:info@acemylevels.com" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <Mail size={14} /> info@acemylevels.com
             </a>
           </p>
           <a
@@ -70,12 +70,14 @@ export default function Footer() {
 
       <div className={styles.bottomStrip}>
         <div className="ml-wrap-wide">
-          Free Physics Revision:{' '}
+          O Level Physics Revision:{' '}
           <Link href="/o-level/physics/units-movement-and-position">Kinematics</Link> |{' '}
-          <Link href="/o-level/physics/forces-and-shape">Forces &amp; Hooke&apos;s Law</Link> |{' '}
-          <Link href="/o-level/physics/momentum-and-newtons-third-law">Momentum</Link> |{' '}
+          <Link href="/o-level/physics/forces-and-shape">Hooke&apos;s Law</Link> |{' '}
+          <Link href="/o-level/physics/moments-and-centre-of-gravity">Moments</Link> |{' '}
+          <Link href="/o-level/physics/mains-electricity">Mains Electricity</Link> |{' '}
           <Link href="/o-level/physics/energy-and-voltage-in-circuits">Circuits</Link> |{' '}
           <Link href="/o-level/physics/light">Light &amp; TIR</Link> |{' '}
+          <Link href="/o-level/physics/density-and-pressure">Density &amp; Pressure</Link> |{' '}
           <Link href="/formulas">Formula Sheet</Link>
         </div>
       </div>

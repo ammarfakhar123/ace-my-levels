@@ -10,8 +10,8 @@ const DECK_TABS = [
     key: 'forces',
     label: 'Forces & Motion',
     topicSlug: 'units-movement-and-position',
-    equation: 'v² = u² + 2as   |   F = m × a   |   p = m × v',
-    exampleTitle: 'Worked Example (Topic 1.10)',
+    equation: 'v² = u² + 2as   |   F = m × a   |   p = m × v   |   M = F × d',
+    exampleTitle: 'Worked Example (Topic 1: Units & Motion)',
     exampleText: 'A car at 20 m/s brakes with a deceleration of 5 m/s² until it stops: 0² = 20² + 2(−5)s → 400 = 10s → s = 40 m.',
     tip: 'Always write deceleration as negative in v² = u² + 2as and remember to take the square root for v.',
   },
@@ -20,27 +20,27 @@ const DECK_TABS = [
     label: 'Electricity',
     topicSlug: 'mains-electricity',
     equation: 'P = I × V   |   E = I × V × t   |   Q = I × t   |   V = I × R',
-    exampleTitle: 'Worked Example (Topic 2.4)',
-    exampleText: 'A 2300 W kettle is used on 230 V mains: I = 2300 ÷ 230 = 10 A. Standard fuses: 3 A, 5 A, 13 A → choose 13 A.',
-    tip: 'Always convert mA to A (÷ 1000) and minutes to seconds (× 60) before substituting.',
+    exampleTitle: 'Worked Example (Topic 6: Mains Electricity)',
+    exampleText: 'A 2300 W kettle is used on 230 V mains: I = 2300 ÷ 230 = 10 A. Standard UK fuses are 3 A, 5 A, and 13 A → choose 13 A.',
+    tip: 'Always convert mA to A (÷ 1000) and minutes to seconds (× 60) before substituting into Q = I × t or E = I × V × t.',
   },
   {
     key: 'waves',
     label: 'Waves & Light',
     topicSlug: 'light',
     equation: 'v = f × λ   |   f = 1 ÷ T   |   n = sin i ÷ sin r   |   sin c = 1 ÷ n',
-    exampleTitle: 'Worked Example (Topic 5.21)',
+    exampleTitle: 'Worked Example (Topic 12: Light & TIR)',
     exampleText: 'Find the critical angle for glass (n = 1.5): sin c = 1 ÷ 1.5 = 0.667 → c = sin⁻¹(0.667) = 41.8°.',
-    tip: 'Angles of incidence and refraction are always measured from the normal (90° to the surface).',
+    tip: 'Angles of incidence and refraction are always measured from the normal (90° to the surface), never from the mirror/block edge.',
   },
   {
     key: 'energy',
-    label: 'Energy & Thermal',
+    label: 'Energy & Matter',
     topicSlug: 'work-and-power',
     equation: 'GPE = mgh   |   KE = ½mv²   |   ΔQ = mcΔT   |   p = hρg',
-    exampleTitle: 'Worked Example (Topic 3.15)',
+    exampleTitle: 'Worked Example (Topic 16: Work & Power)',
     exampleText: 'A ball is dropped from 5 m (g = 10 N/kg): mgh = ½mv² → v² = 2gh = 2 × 10 × 5 = 100 → v = 10 m/s.',
-    tip: 'During melting or boiling, temperature stays constant because supplied energy increases potential energy, not kinetic energy.',
+    tip: 'During melting or boiling (Topic 19), temperature remains constant because thermal energy increases internal potential energy.',
   },
 ];
 
@@ -61,7 +61,7 @@ export default function MegaEquationDeck() {
           <div className={styles.factsRow}>
             <span className={styles.factPill}>5 Chapters</span>
             <span className={styles.factPill}>18 Lecture Packs</span>
-            <span className={styles.factPill}>Worked Numericals</span>
+            <span className={styles.factPill}>30 Equations &amp; Units</span>
             <span className={`${styles.factPill} ${styles.factHighlight}`}>Free &bull; No sign-up</span>
           </div>
 
