@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, Menu, X, User, ShieldCheck, ArrowRight } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
@@ -19,21 +18,17 @@ export default function Navbar() {
     let active = true;
     async function loadUser() {
       try {
-        if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return;
-        const supabase = createClient();
-        const { data: { user } } = await supabase.auth.getUser();
-        if (!active || !user) return;
-        setIsLoggedIn(true);
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('roles(name)')
-          .eq('id', user.id)
-          .maybeSingle();
-        if (active && profile?.roles?.name) {
-          setUserRole(profile.roles.name);
+        const res = await fetch('/api/auth/session');
+        if (res.ok) {
+          const data = await res.json();
+          if (active && data?.user) {
+            setIsLoggedIn(true);
+            setUserRole(data.user.role || 'student');
+            return;
+          }
         }
       } catch {
-        // Guest mode fallback
+        // Fallback to guest
       }
     }
     loadUser();

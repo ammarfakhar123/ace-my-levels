@@ -134,8 +134,9 @@ export default async function TopicDetailPage({ params }) {
 
           <TopicStudyTools
             topicId={data.topic.id}
+            topicSlug={data.topic.slug}
+            topicTitle={data.topic.title}
             noteId={primaryNote?.id || null}
-            isAuthenticated={false}
           />
 
           {/* Subtopics Syllabus Coverage */}

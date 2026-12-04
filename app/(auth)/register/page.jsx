@@ -2,10 +2,11 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/client';
+import { useRouter } from 'next/navigation';
 import { UserPlus } from 'lucide-react';
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -19,17 +20,19 @@ export default function RegisterPage() {
     setMessage('');
     setLoading(true);
     try {
-      const supabase = createClient();
-      const { error: authErr } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { full_name: fullName },
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
-        },
+      const res = await fetch('/api/auth/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'register', fullName, email, password, portal: 'student' }),
       });
-      if (authErr) throw authErr;
-      setMessage('Account created! Please check your email to verify your address before signing in.');
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Registration failed.');
+      if (data.mode === 'lightweight') {
+        router.push('/dashboard');
+        router.refresh();
+      } else {
+        setMessage(data.message || 'Account created! Please check your email.');
+      }
     } catch (err) {
       setError(err.message || 'Registration failed.');
     } finally {
@@ -75,7 +78,7 @@ export default function RegisterPage() {
         </form>
 
         <p style={{ marginTop: '1.25rem', fontSize: '0.88rem', textAlign: 'center' }}>
-          Already have an account? <Link href="/login" style={{ color: 'var(--color-secondary)', fontWeight: 600 }}>Sign in</Link>
+          Already have an account? <Link href="/login" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>Sign in</Link>
         </p>
       </div>
     </div>

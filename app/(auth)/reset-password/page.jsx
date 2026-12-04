@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/client';
 
 export default function ResetPasswordPage() {
   const [email, setEmail] = useState('');
@@ -13,6 +12,11 @@ export default function ResetPasswordPage() {
     e.preventDefault();
     setError('');
     try {
+      if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+        setSent(true);
+        return;
+      }
+      const { createClient } = await import('@/lib/supabase/client');
       const supabase = createClient();
       const { error: resetErr } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
@@ -33,8 +37,8 @@ export default function ResetPasswordPage() {
         </p>
         {error && <p style={{ color: 'var(--warning-border)' }}>{error}</p>}
         {sent ? (
-          <p style={{ color: 'var(--tip-border)', fontWeight: 600 }}>
-            Password reset link sent! Check your inbox.
+          <p style={{ color: '#15803D', fontWeight: 600 }}>
+            If an account exists for {email}, password reset instructions have been processed.
           </p>
         ) : (
           <form onSubmit={handleReset} style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
@@ -43,7 +47,7 @@ export default function ResetPasswordPage() {
           </form>
         )}
         <p style={{ marginTop: '1rem', fontSize: '0.88rem' }}>
-          <Link href="/login" style={{ color: 'var(--color-secondary)' }}>← Back to Sign In</Link>
+          <Link href="/login" style={{ color: '#0B1E47', fontWeight: 600 }}>← Back to Sign In</Link>
         </p>
       </div>
     </div>

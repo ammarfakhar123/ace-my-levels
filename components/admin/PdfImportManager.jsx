@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { createClient } from '@/lib/supabase/client';
 import { UploadCloud, Play, CheckCircle2, FileText } from 'lucide-react';
 
 const MAX_FILE_BYTES = 50 * 1024 * 1024; // 50 MB
@@ -15,6 +14,10 @@ export default function PdfImportManager({ topics = [], initialJobs = [], canPub
   const [busy, setBusy] = useState(false);
   const [activeJob, setActiveJob] = useState(null);
   const canvasRef = useRef(null);
+
+  const hasSupabaseClient = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
 
   const handleFileSelect = async (e) => {
     const file = e.target.files?.[0];
@@ -31,7 +34,6 @@ export default function PdfImportManager({ topics = [], initialJobs = [], canPub
     setNoteTitle(file.name.replace(/\.pdf$/i, ''));
     setStatusMsg('');
 
-    // Client-side PDF.js first-page preview
     try {
       const pdfjsLib = await import('pdfjs-dist');
       pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
@@ -47,15 +49,38 @@ export default function PdfImportManager({ topics = [], initialJobs = [], canPub
         await page.render({ canvasContext: ctx, viewport }).promise;
       }
     } catch {
-      // Preview is progressive enhancement
+      // Progressive enhancement
     }
   };
 
   const handleUploadAndExtract = async () => {
     if (!selectedFile) return;
     setBusy(true);
+
+    if (!hasSupabaseClient) {
+      setStatusMsg('Extracting PDF pages via Vercel serverless extractor...');
+      try {
+        const fd = new FormData();
+        fd.append('file', selectedFile);
+        fd.append('startPage', '1');
+        fd.append('batchSize', '8');
+        const res = await fetch('/api/admin/pdf-extract', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Extraction failed');
+        setJobs((prev) => [data.job, ...prev]);
+        setActiveJob(data.job);
+        setStatusMsg(`Extracted ${data.job.processed_pages} of ${data.job.total_pages} pages.`);
+      } catch (err) {
+        setStatusMsg(`Error: ${err.message}`);
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
     setStatusMsg('Uploading PDF directly to private Supabase Storage...');
     try {
+      const { createClient } = await import('@/lib/supabase/client');
       const supabase = createClient();
       const safeName = `${Date.now()}-${selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
       const storagePath = `uploads/${safeName}`;
@@ -135,6 +160,10 @@ export default function PdfImportManager({ topics = [], initialJobs = [], canPub
 
   const handlePublishJob = async () => {
     if (!activeJob) return;
+    if (!hasSupabaseClient) {
+      setStatusMsg(`Reviewed "${noteTitle}" (${activeJob.extracted_payload?.blocks?.length || 0} blocks).`);
+      return;
+    }
     setBusy(true);
     try {
       const res = await fetch('/api/admin/pdf-extract', {
@@ -163,7 +192,7 @@ export default function PdfImportManager({ topics = [], initialJobs = [], canPub
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <h2 style={{ margin: 0, fontSize: '1.25rem' }}>1. Upload Lecture PDF</h2>
         <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-          Files upload directly to the private <code>lecture-pdfs</code> Supabase bucket and process in bounded 8-page batches.
+          Upload any PDF to preview page 1 with PDF.js and extract structured blocks in bounded 8-page batches.
         </p>
 
         <input type="file" accept="application/pdf" onChange={handleFileSelect} className="input" />
@@ -183,10 +212,10 @@ export default function PdfImportManager({ topics = [], initialJobs = [], canPub
         </div>
 
         <button type="button" onClick={handleUploadAndExtract} disabled={!selectedFile || busy} className="btn btn-primary">
-          <UploadCloud size={16} /> {busy ? 'Processing...' : 'Upload & Extract Text'}
+          <UploadCloud size={16} /> {busy ? 'Processing...' : 'Extract PDF Text'}
         </button>
 
-        {statusMsg && <p style={{ margin: 0, fontWeight: 600, color: 'var(--color-secondary)' }}>{statusMsg}</p>}
+        {statusMsg && <p style={{ margin: 0, fontWeight: 600, color: '#0B1E47' }}>{statusMsg}</p>}
 
         {selectedFile && (
           <div>
@@ -209,7 +238,7 @@ export default function PdfImportManager({ topics = [], initialJobs = [], canPub
                 textAlign: 'left',
                 padding: '0.7rem',
                 borderRadius: 'var(--radius-sm)',
-                border: activeJob?.id === j.id ? '2px solid var(--color-secondary)' : '1px solid var(--border-color)',
+                border: activeJob?.id === j.id ? '2px solid #F2A900' : '1px solid var(--border-light)',
                 backgroundColor: 'var(--bg-surface-muted)',
                 color: 'var(--text-primary)',
                 cursor: 'pointer',
@@ -226,12 +255,12 @@ export default function PdfImportManager({ topics = [], initialJobs = [], canPub
         </div>
 
         {activeJob && (
-          <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '1rem' }}>
+          <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: '1rem' }}>
             <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.05rem' }}>
               Extracted Preview ({activeJob.extracted_payload?.blocks?.length || 0} blocks)
             </h3>
 
-            {activeJob.status === 'processing' && (
+            {hasSupabaseClient && activeJob.status === 'processing' && (
               <button
                 type="button"
                 onClick={() => runBoundedExtraction(activeJob.id, (activeJob.processed_pages || 0) + 1)}
@@ -245,7 +274,7 @@ export default function PdfImportManager({ topics = [], initialJobs = [], canPub
 
             <div style={{ maxHeight: '260px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
               {(activeJob.extracted_payload?.blocks || []).slice(0, 20).map((b, idx) => (
-                <div key={idx} style={{ padding: '0.5rem 0.7rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', fontSize: '0.85rem' }}>
+                <div key={idx} style={{ padding: '0.5rem 0.7rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-light)', fontSize: '0.85rem' }}>
                   <strong>[{b.block_type} • p.{b.source_page_number}]</strong>{' '}
                   {b.content?.text || b.content?.body || b.content?.title}
                 </div>
@@ -254,7 +283,7 @@ export default function PdfImportManager({ topics = [], initialJobs = [], canPub
 
             {canPublish && activeJob.status === 'awaiting_review' && (
               <button type="button" onClick={handlePublishJob} disabled={busy} className="btn btn-navy">
-                <CheckCircle2 size={16} /> Approve &amp; Publish Note
+                <CheckCircle2 size={16} /> Approve &amp; Mark Ready
               </button>
             )}
           </div>
