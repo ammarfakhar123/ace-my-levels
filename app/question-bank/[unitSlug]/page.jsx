@@ -7,7 +7,9 @@ import {
   buildPageMetadata,
   buildBreadcrumbSchema,
   buildLearningResourceSchema,
+  buildFaqSchema,
 } from '@/lib/seo/metadata';
+import { getQuestionBankUnitSeo } from '@/lib/seo/topic-seo';
 import QuestionBankExplorer from '@/components/question-bank/QuestionBankExplorer';
 import styles from '@/app/o-level/[subjectSlug]/[topicSlug]/TopicPage.module.css';
 
@@ -41,6 +43,7 @@ export default async function QuestionBankUnitPage({ params }) {
   if (currentIdx === -1) notFound();
 
   const unit = allUnits[currentIdx];
+  const unitSeo = getQuestionBankUnitSeo(unit.unitSlug);
   const prevUnit = currentIdx > 0 ? allUnits[currentIdx - 1] : null;
   const nextUnit = currentIdx < allUnits.length - 1 ? allUnits[currentIdx + 1] : null;
 
@@ -200,6 +203,48 @@ export default async function QuestionBankUnitPage({ params }) {
               </Link>
             )}
           </nav>
+
+          {unitSeo && (
+            <section
+              aria-label="Unit exam technique and FAQs"
+              className="card"
+              style={{
+                marginTop: '1.75rem',
+                backgroundColor: '#FAF9F6',
+                borderTop: '3px solid #35C8EA',
+              }}
+            >
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqSchema(unitSeo.faqs)) }}
+              />
+              <div style={{ fontSize: '11.5px', fontWeight: 800, letterSpacing: '0.07em', color: '#0B6A85', marginBottom: '4px' }}>
+                EXAMINER CHECKLIST &bull; {unit.specCode}
+              </div>
+              <h2 style={{ fontSize: '1.15rem', margin: '0 0 0.5rem', color: '#0E0E0E' }}>
+                {unitSeo.heading}
+              </h2>
+              <p style={{ margin: '0 0 1rem', fontSize: '0.91rem', color: '#3D3B37', lineHeight: 1.65 }}>
+                {unitSeo.tips}
+              </p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.85rem' }}>
+                {unitSeo.faqs.map((faq) => (
+                  <div
+                    key={faq.q}
+                    style={{
+                      backgroundColor: '#FFFFFF',
+                      border: '1px solid rgba(0, 0, 0, 0.08)',
+                      borderRadius: '10px',
+                      padding: '12px 14px',
+                    }}
+                  >
+                    <h3 style={{ margin: '0 0 5px', fontSize: '0.94rem', color: '#0E0E0E' }}>{faq.q}</h3>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#6B6963', lineHeight: 1.55 }}>{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </main>
       </div>
     </div>

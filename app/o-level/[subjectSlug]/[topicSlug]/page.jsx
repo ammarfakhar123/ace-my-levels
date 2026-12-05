@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, BookOpen, Clock, FileText, FlaskConical } from 'lucide-react';
 import { getTopicFullContent, getSubjectBySlug, getAllPublishedTopicRoutes } from '@/lib/database/queries';
 import { getQuestionBankLinksForTopic } from '@/lib/content/question-bank';
-import { buildPageMetadata, buildBreadcrumbSchema, buildLearningResourceSchema } from '@/lib/seo/metadata';
+import { buildPageMetadata, buildBreadcrumbSchema, buildLearningResourceSchema, buildFaqSchema } from '@/lib/seo/metadata';
+import { getTopicSeoContent } from '@/lib/seo/topic-seo';
 import NoteRenderer from '@/components/notes/NoteRenderer';
 import KatexFormula from '@/components/notes/KatexFormula';
 import FlashcardDeck from '@/components/quizzes/FlashcardDeck';
@@ -55,6 +56,7 @@ export default async function TopicDetailPage({ params }) {
 
   const primaryNote = data.notes[0];
   const chapters = fullSubject?.chapters || [];
+  const topicSeo = getTopicSeoContent(data.topic.slug, data.topic.title);
 
   return (
     <div>
@@ -75,6 +77,12 @@ export default async function TopicDetailPage({ params }) {
           ),
         }}
       />
+      {topicSeo.faqs?.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqSchema(topicSeo.faqs)) }}
+        />
+      )}
 
       {/* MegaLecture Cyan Breadcrumb Bar */}
       <div style={{ backgroundColor: '#35C8EA', color: '#FFFFFF', padding: '10px 0', fontSize: '13.5px', fontWeight: 700, marginBottom: '1.5rem' }}>
@@ -303,6 +311,46 @@ export default async function TopicDetailPage({ params }) {
               </Link>
             )}
           </nav>
+
+          {/* Concise Distinct Topic Exam Guide & FAQ (SEO) */}
+          <section
+            aria-label="Exam revision guide and FAQs"
+            className="card"
+            style={{
+              marginTop: '1.75rem',
+              backgroundColor: '#FAF9F6',
+              borderTop: '3px solid #35C8EA',
+            }}
+          >
+            <div style={{ fontSize: '11.5px', fontWeight: 800, letterSpacing: '0.07em', color: '#0B6A85', marginBottom: '4px' }}>
+              EXAM PREPARATION SUMMARY &bull; CAMBRIDGE 5054 &bull; EDEXCEL 4PH1
+            </div>
+            <h2 style={{ fontSize: '1.15rem', margin: '0 0 0.5rem', color: '#0E0E0E' }}>
+              {topicSeo.heading}
+            </h2>
+            <p style={{ margin: '0 0 1rem', fontSize: '0.91rem', color: '#3D3B37', lineHeight: 1.65 }}>
+              {topicSeo.intro}
+            </p>
+
+            {topicSeo.faqs?.length > 0 && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.85rem' }}>
+                {topicSeo.faqs.map((faq) => (
+                  <div
+                    key={faq.q}
+                    style={{
+                      backgroundColor: '#FFFFFF',
+                      border: '1px solid rgba(0, 0, 0, 0.08)',
+                      borderRadius: '10px',
+                      padding: '12px 14px',
+                    }}
+                  >
+                    <h3 style={{ margin: '0 0 5px', fontSize: '0.94rem', color: '#0E0E0E' }}>{faq.q}</h3>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#6B6963', lineHeight: 1.55 }}>{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
         </article>
         </div>
       </div>
