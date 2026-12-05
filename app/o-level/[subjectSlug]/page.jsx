@@ -137,9 +137,14 @@ export default async function SubjectPage({ params }) {
               Prepared by Zain Ul Qamar — original explanations, tables, worked numericals, and common exam mistakes.
             </p>
           </div>
-          <Link href="/o-level/physics/units-movement-and-position" className="btn btn-cyan">
-            Start Topic 1 <ArrowRight size={15} />
-          </Link>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <Link href="/question-bank" className="btn btn-primary">
+              Topic Question Bank (188 Qs) <ArrowRight size={15} />
+            </Link>
+            <Link href="/o-level/physics/units-movement-and-position" className="btn btn-cyan">
+              Start Topic 1 <ArrowRight size={15} />
+            </Link>
+          </div>
         </div>
 
         <section id="shelf">

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, BookOpen, Clock, FileText, FlaskConical } from 'lucide-react';
 import { getTopicFullContent, getSubjectBySlug, getAllPublishedTopicRoutes } from '@/lib/database/queries';
+import { getQuestionBankLinksForTopic } from '@/lib/content/question-bank';
 import { buildPageMetadata, buildBreadcrumbSchema, buildLearningResourceSchema } from '@/lib/seo/metadata';
 import NoteRenderer from '@/components/notes/NoteRenderer';
 import KatexFormula from '@/components/notes/KatexFormula';
@@ -254,6 +255,39 @@ export default async function TopicDetailPage({ params }) {
           {/* Interactive Flashcards & Topic Quiz */}
           <FlashcardDeck flashcards={data.flashcards} />
           <TopicQuiz quiz={data.quizzes[0]} questions={data.questions} isAuthenticated={false} />
+
+          {/* Matching Topic Question Bank Cross-Link */}
+          {(() => {
+            const qbLinks = getQuestionBankLinksForTopic(data.topic.slug);
+            if (!qbLinks.length) return null;
+            return (
+              <section
+                className="card"
+                style={{
+                  marginTop: '1.25rem',
+                  backgroundColor: '#FAF9F6',
+                  borderLeft: '5px solid #FFD12E',
+                }}
+              >
+                <div style={{ fontSize: '12px', fontWeight: 800, color: '#0B6A85', letterSpacing: '0.06em', marginBottom: '4px' }}>
+                  PRACTICE EXAM QUESTIONS
+                </div>
+                <h2 style={{ fontSize: '1.15rem', margin: '0 0 0.45rem', color: '#0E0E0E' }}>
+                  Solve Topical Question Bank Papers for {data.topic.title}
+                </h2>
+                <p style={{ margin: '0 0 0.85rem', fontSize: '0.9rem', color: '#6B6963' }}>
+                  Apply these definitions and equations directly to specification-tagged exam questions with original mark allocations.
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                  {qbLinks.map((qb) => (
+                    <Link key={`${qb.unitSlug}-${qb.letter}`} href={qb.href} className="btn btn-primary" style={{ fontSize: '13.5px', padding: '8px 14px' }}>
+                      Unit {qb.unitNumber} · {qb.letter}. {qb.subtopicTitle} ({qb.questionCount} Qs · {qb.totalMarks} marks) <ArrowRight size={14} />
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            );
+          })()}
 
           {/* Prev / Next Topic Navigation */}
           <nav aria-label="Topic pagination" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginTop: '1.75rem', flexWrap: 'wrap' }}>

@@ -271,6 +271,49 @@ export default async function HomePage() {
 
           <PhysicsShelf chapters={chapters} subjectSlug="physics" />
 
+          {/* Topic Question Bank Strip */}
+          <div
+            className="card"
+            style={{
+              marginTop: '32px',
+              backgroundColor: '#FFFFFF',
+              borderLeft: '6px solid #35C8EA',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
+              <div>
+                <div className={styles.secEye} style={{ marginBottom: '2px' }}>Exam Question Booklets &bull; 188 Questions</div>
+                <h3 style={{ margin: 0, fontSize: '20px', color: '#0E0E0E' }}>
+                  O Level &amp; IGCSE Physics Topic Question Bank
+                </h3>
+              </div>
+              <Link href="/question-bank" className="btn btn-primary">
+                Open All 4 Units <ArrowRight size={15} />
+              </Link>
+            </div>
+            <p style={{ margin: '0 0 14px', fontSize: '14px', color: '#3D3B37', maxWidth: '780px', lineHeight: 1.55 }}>
+              Reinforce every chapter with sub-topic exam booklets organized directly by specification objectives, mark totals, and paired lecture notes across Forces &amp; Motion, Electricity, Energy Transfers, and Solids, Liquids &amp; Gases.
+            </p>
+            <div className="grid-4" style={{ gap: '10px' }}>
+              <Link href="/question-bank/forces-and-motion" className="card" style={{ padding: '12px 14px', backgroundColor: '#FAF9F6' }}>
+                <strong style={{ display: 'block', fontSize: '14px', color: '#0E0E0E' }}>Unit 1: Forces &amp; Motion</strong>
+                <span style={{ fontSize: '12.5px', color: '#0B6A85', fontWeight: 700 }}>53 Qs &bull; 461 marks</span>
+              </Link>
+              <Link href="/question-bank/electricity" className="card" style={{ padding: '12px 14px', backgroundColor: '#FAF9F6' }}>
+                <strong style={{ display: 'block', fontSize: '14px', color: '#0E0E0E' }}>Unit 2: Electricity</strong>
+                <span style={{ fontSize: '12.5px', color: '#0B6A85', fontWeight: 700 }}>48 Qs &bull; 450 marks</span>
+              </Link>
+              <Link href="/question-bank/energy-resources-and-transfers" className="card" style={{ padding: '12px 14px', backgroundColor: '#FAF9F6' }}>
+                <strong style={{ display: 'block', fontSize: '14px', color: '#0E0E0E' }}>Unit 4: Energy Transfers</strong>
+                <span style={{ fontSize: '12.5px', color: '#0B6A85', fontWeight: 700 }}>47 Qs &bull; 356 marks</span>
+              </Link>
+              <Link href="/question-bank/solids-liquids-and-gases" className="card" style={{ padding: '12px 14px', backgroundColor: '#FAF9F6' }}>
+                <strong style={{ display: 'block', fontSize: '14px', color: '#0E0E0E' }}>Unit 5: Solids &amp; Gases</strong>
+                <span style={{ fontSize: '12.5px', color: '#0B6A85', fontWeight: 700 }}>40 Qs &bull; 295 marks</span>
+              </Link>
+            </div>
+          </div>
+
           <div style={{ marginTop: '48px', paddingTop: '32px', borderTop: '1px solid rgba(0, 0, 0, 0.08)' }}>
             <div className={styles.secEye}>O Level Physics Preparation FAQ</div>
             <h2 className={styles.secTitle} style={{ fontSize: '24px', marginBottom: '16px' }}>

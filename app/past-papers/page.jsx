@@ -76,6 +76,36 @@ export default async function ExamPrepPage() {
       </section>
 
       <div className="container" style={{ padding: '2rem 1rem 4rem' }}>
+        <div
+          className="card"
+          style={{
+            backgroundColor: '#F2FBFE',
+            border: '1.5px solid #35C8EA',
+            borderLeft: '6px solid #35C8EA',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '14px',
+            marginBottom: '2rem',
+          }}
+        >
+          <div>
+            <span className="badge" style={{ backgroundColor: '#0E0E0E', color: '#FFD12E', marginBottom: '6px' }}>
+              NEW &bull; 188 SORTED EXAM QUESTIONS
+            </span>
+            <h2 style={{ margin: '4px 0 4px', fontSize: '1.25rem', color: '#0E0E0E' }}>
+              Unit-by-Unit Physics Topic Question Bank (Units 1, 2, 4 &amp; 5)
+            </h2>
+            <p style={{ margin: 0, fontSize: '0.92rem', color: '#3D3B37', maxWidth: '720px' }}>
+              Filter real Edexcel IGCSE (4WPH1) &amp; O Level compatible exam questions by sub-topic and specification code with exact mark totals and matching lecture note links.
+            </p>
+          </div>
+          <Link href="/question-bank" className="btn btn-primary">
+            Open Topic Question Bank <ArrowRight size={15} />
+          </Link>
+        </div>
+
         <div className="grid-3" style={{ marginBottom: '2.5rem' }}>
           {EXAM_PAPERS.map((p) => (
             <div key={p.code} className="card" style={{ borderTop: `4px solid ${p.accent}`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1rem' }}>

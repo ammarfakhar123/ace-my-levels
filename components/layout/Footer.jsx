@@ -25,6 +25,7 @@ export default function Footer() {
           <ul className={styles.linkList}>
             <li><Link href="/">Home</Link></li>
             <li><Link href="/o-level/physics">O Level Physics Notes</Link></li>
+            <li><Link href="/question-bank">Topic Question Bank (188 Qs)</Link></li>
             <li><Link href="/formulas">Formula Sheet</Link></li>
             <li><Link href="/past-papers">Past Papers</Link></li>
             <li><Link href="/search">Search Topics</Link></li>

@@ -1,0 +1,367 @@
+.controlsCard {
+  background: #ffffff;
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.subTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.subTab {
+  appearance: none;
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  background: #FAF9F6;
+  color: #0E0E0E;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.subTab:hover {
+  border-color: #35C8EA;
+  background: #F2FBFE;
+}
+
+.subTabActive {
+  background: #0E0E0E;
+  color: #FFD12E;
+  border-color: #0E0E0E;
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.selectInput {
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  background: #FFFFFF;
+  color: #0E0E0E;
+}
+
+.checkLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3D3B37;
+  cursor: pointer;
+}
+
+.progressWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0E0E0E;
+}
+
+.progressTrack {
+  width: 96px;
+  height: 8px;
+  border-radius: 999px;
+  background: #EAECEF;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #1F7A4D;
+  transition: width 0.25s ease;
+}
+
+.subtopicSection {
+  margin-bottom: 2rem;
+}
+
+.subtopicHeader {
+  background: #0E0E0E;
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 1rem;
+  border-left: 6px solid #35C8EA;
+}
+
+.subtopicTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.letterBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #FFD12E;
+  color: #0E0E0E;
+  font-weight: 800;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.subtopicSeoLine {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #D7DCE3;
+}
+
+.subtopicLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.noteLinkPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(53, 200, 234, 0.15);
+  border: 1px solid rgba(53, 200, 234, 0.45);
+  color: #8DE7FA;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.noteLinkPill:hover {
+  background: #35C8EA;
+  color: #0E0E0E;
+}
+
+.formulaPill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4F5F7;
+}
+
+.objectivesBox {
+  background: #F2FBFE;
+  border: 1px solid rgba(53, 200, 234, 0.45);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 1rem;
+}
+
+.objectivesBtn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0B6A85;
+  cursor: pointer;
+}
+
+.objectivesList {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.objectiveItem {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #1F2937;
+}
+
+.objectiveCode {
+  font-weight: 800;
+  color: #0B6A85;
+  min-width: 44px;
+  flex-shrink: 0;
+}
+
+.questionsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.questionCard {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(0, 0, 0, 0.09);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.questionCardDone {
+  border-color: #1F7A4D;
+}
+
+.qHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #FAF9F6;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.qHeaderLeft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.qNumBadge {
+  background: #0E0E0E;
+  color: #FFD12E;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 7px;
+}
+
+.specChip {
+  background: #E7F7FC;
+  color: #0B6A85;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(53, 200, 234, 0.35);
+}
+
+.sourceChip {
+  background: #EFECE6;
+  color: #3D3B37;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.trimChip {
+  background: #FFF3E0;
+  color: #B45309;
+  border: 1px solid #FDBA74;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.qHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.marksPill {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  color: #0E0E0E;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.doneBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  background: #FFFFFF;
+  color: #3D3B37;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.doneBtnActive {
+  background: #E9F7EE;
+  border-color: #1F7A4D;
+  color: #1F7A4D;
+}
+
+.qBody {
+  padding: 14px 16px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qSheetImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #FFFFFF;
+}
+
+@media (max-width: 640px) {
+  .qHeader {
+    padding: 10px 12px;
+  }
+  .qBody {
+    padding: 10px 8px;
+  }
+}
